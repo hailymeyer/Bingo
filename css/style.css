@@ -86,7 +86,7 @@ main { max-width: 560px; margin: 0 auto; padding: 12px; }
 /* ---------- panels / forms ---------- */
 .hero { text-align: center; padding: 8px 0 4px; }
 .hero h1 { font-size: 2rem; color: var(--brand); }
-.logo-slot { max-width: min(300px, 80vw); margin: 0 auto; }
+.logo-slot { max-width: min(420px, 100%); margin: -4px auto 0; }
 .hero-small .logo-slot { max-width: min(260px, 70vw); }
 .tagline { color: var(--muted); margin: 4px 12px 14px; }
 .tagline strong { color: var(--ink); }
