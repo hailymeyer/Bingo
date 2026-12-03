@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Photo Bingo — Cloud Storage security rules.
+// Paste this whole file into Firebase console → Storage → Rules → Publish.
+// (The first time, the console asks to let Storage rules read Firestore.
+//  Tap Allow / Grant: the delete rule below checks who is in the game.)
+//
+// Photos live at games/{code}/{uploaderUid}/{timestamp}.jpg
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function gameDoc(code) {
+      return /databases/(default)/documents/games/$(code);
+    }
+    function inGame(code) {
+      return firestore.exists(/databases/(default)/documents/games/$(code)/players/$(request.auth.uid));
+    }
+
+    // Any signed-in player can view and list photos (needed for the bingo
+    // reveal and for the host's cleanup of the game folder).
+    match /games/{code}/{rest=**} {
+      allow read: if request.auth != null;
+    }
+
+    match /games/{code}/{uid}/{file} {
+      // Upload only into your own folder: an image under 1 MB.
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && file.matches('[0-9]+[.]jpg')
+        && request.resource.size < 1024 * 1024
+        && request.resource.contentType.matches('image/.*')
+        && inGame(code);
+
+      allow update: if false;
+
+      // Delete: the uploader, the game's host (cleanup on New Game / Play Again),
+      // or any player in the game (when the last mark using a photo is removed,
+      // e.g. by the card owner).
+      allow delete: if request.auth != null
+        && (request.auth.uid == uid
+            || firestore.get(gameDoc(code)).data.hostId == request.auth.uid
+            || inGame(code));
+    }
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b3df5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Photo Bingo: a bingo game for friends where every square needs a photo.">
+  <title>Photo Bingo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B8%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="offline" class="offline hidden">You’re offline. Changes will sync when you reconnect.</div>
+
+  <header class="topbar">
+    <button id="homeBtn" class="brand">📸 Photo Bingo</button>
+    <button id="codeChip" class="code-chip" aria-label="Share game link"></button>
+    <button id="muteBtn" class="icon-btn" aria-label="Sound on/off">🔊</button>
+  </header>
+
+  <main>
+    <!-- Loading -->
+    <section id="screen-loading" class="screen">
+      <div class="spinner big"></div>
+    </section>
+
+    <!-- Home: create or join -->
+    <section id="screen-home" class="screen hidden">
+      <div class="hero">
+        <h1>Photo Bingo</h1>
+        <p class="muted">Everyone adds squares, everyone gets a card, and every mark needs a photo.</p>
+      </div>
+      <form id="createForm" class="panel">
+        <label for="homeName">Your name</label>
+        <input id="homeName" maxlength="20" autocomplete="nickname" placeholder="e.g. Sam" enterkeyhint="go">
+        <button id="createBtn" class="btn primary wide" type="submit">New game</button>
+      </form>
+      <form id="joinCodeForm" class="panel">
+        <label for="joinCode">Have a code?</label>
+        <div class="inline">
+          <input id="joinCode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="K7QX" class="code-input">
+          <button class="btn" type="submit">Join</button>
+        </div>
+      </form>
+      <div id="lastGame" class="hidden"></div>
+    </section>
+
+    <!-- Join a specific game -->
+    <section id="screen-join" class="screen hidden">
+      <form id="joinForm" class="panel">
+        <h2 id="joinTitle">Join game</h2>
+        <p id="joinHost" class="muted"></p>
+        <label for="joinName">Your name</label>
+        <input id="joinName" maxlength="20" autocomplete="nickname" placeholder="e.g. Sam" enterkeyhint="go">
+        <button class="btn primary wide" type="submit">Join</button>
+      </form>
+    </section>
+
+    <!-- Game -->
+    <section id="screen-game" class="screen hidden">
+      <div id="banner"></div>
+      <div id="gameLoading"><div class="spinner big"></div></div>
+
+      <!-- Lobby -->
+      <div id="view-lobby" class="hidden">
+        <div class="panel share-panel">
+          <div>
+            <div class="muted small">Game code</div>
+            <div class="big-code" id="bigCode"></div>
+          </div>
+          <button id="shareBtn" class="btn primary">Share link</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Players</h3><span id="playerCount" class="muted small"></span></div>
+          <ul id="lobbyPlayers" class="plist"></ul>
+          <div id="poolStatus"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Your squares</h3><span id="mySquareCount" class="muted small"></span></div>
+          <p id="mySquareHint" class="muted small"></p>
+          <form id="squareForm" class="inline">
+            <input id="squareInput" maxlength="60" placeholder="Something you might spot…" autocomplete="off" enterkeyhint="send">
+            <button class="btn primary" type="submit">Add</button>
+          </form>
+          <ul id="mySquares" class="slist"></ul>
+          <p class="muted small">Other players never see who wrote which square.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Win pattern</h3></div>
+          <div id="lobbyPattern" class="pattern-row"></div>
+        </div>
+
+        <div id="hostLobby" class="panel host hidden">
+          <div class="panel-head"><h3>Host setup</h3><span class="tag">host</span></div>
+          <label for="patternSelect">Win pattern</label>
+          <select id="patternSelect"></select>
+          <h4>All squares</h4>
+          <p id="reviewHint" class="muted small"></p>
+          <ul id="reviewList" class="slist review"></ul>
+          <button id="dealBtn" class="btn primary wide" disabled>Create cards</button>
+        </div>
+        <p id="guestWait" class="wait muted"></p>
+      </div>
+
+      <!-- Playing / finished -->
+      <div id="view-play" class="hidden">
+        <div id="playHeader" class="play-header"></div>
+        <div id="myCard" class="bingo-card"></div>
+        <p class="muted small center tip">Tap a square to take a photo. Tap a marked square to see its photo.</p>
+
+        <div id="finishedBox" class="panel hidden">
+          <h3>Game over</h3>
+          <p class="muted small">Thanks for playing!</p>
+          <button id="newGameBtn" class="btn ghost wide">New game</button>
+        </div>
+
+        <div id="winnersBox" class="panel hidden">
+          <div class="panel-head"><h3>🏆 Winners</h3></div>
+          <ol id="winnersList" class="wlist"></ol>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Everyone else</h3></div>
+          <div id="miniBoards" class="minis"></div>
+        </div>
+
+        <div id="hostPlay" class="panel host hidden">
+          <div class="panel-head"><h3>Host</h3><span class="tag">host</span></div>
+          <button id="dealInBtn" class="btn wide hidden">Deal in new players</button>
+          <button id="againBtn" class="btn wide">Play again (same squares, new cards)</button>
+          <button id="endBtn" class="btn danger wide">End game</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal" class="modal hidden"></div>
+  <input type="file" id="cameraInput" class="visually-hidden" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+  <canvas id="confetti"></canvas>
+</body>
+</html>

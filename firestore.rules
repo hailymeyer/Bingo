@@ -1,0 +1,187 @@
+rules_version = '2';
+
+// Photo Bingo — Firestore security rules.
+// Paste this whole file into Firebase console → Firestore Database → Rules → Publish.
+//
+// Layout:
+//   games/{code}                     host-only settings: status, pattern, round
+//   games/{code}/players/{uid}       name (self) + card/round (host deals)
+//   games/{code}/squares/{uid_N}     a player's square; N is 0–9 → max 10 each
+//   games/{code}/marks/{round_owner_index}   one mark on one card
+//   games/{code}/winners/{round_uid}         a bingo; the host confirms/rejects
+//
+// Key rule: a mark can only be removed by the card's owner or by the person who
+// made it. The host has NO override.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function gamePath(code) {
+      return /databases/$(database)/documents/games/$(code);
+    }
+    function game(code) {
+      return get(gamePath(code)).data;
+    }
+    function gameAfter(code) {
+      return getAfter(gamePath(code)).data;
+    }
+    function isHost(code) {
+      return signedIn() && game(code).hostId == request.auth.uid;
+    }
+    function isPlayer(code) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/games/$(code)/players/$(request.auth.uid));
+    }
+    function validName(n) {
+      return n is string && n.size() > 0 && n.size() <= 20;
+    }
+    function validPattern(p) {
+      return p in ['line', 'two-lines', 'x', 'corners', 'plus', 'frame', 'blackout'];
+    }
+
+    match /games/{code} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && code.matches('^[A-Z0-9]{4,6}$')
+        && request.resource.data.keys().hasOnly(['hostId', 'hostName', 'status', 'pattern', 'round', 'createdAt'])
+        && request.resource.data.hostId == request.auth.uid
+        && validName(request.resource.data.hostName)
+        && request.resource.data.status == 'lobby'
+        && validPattern(request.resource.data.pattern)
+        && request.resource.data.round == 0
+        && request.resource.data.createdAt == request.time;
+
+      // Only the host changes status, pattern and round (dealing = round + 1).
+      allow update: if signedIn()
+        && resource.data.hostId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'pattern', 'round'])
+        && request.resource.data.status in ['lobby', 'playing', 'finished']
+        && validPattern(request.resource.data.pattern)
+        && request.resource.data.round is int
+        && (request.resource.data.round == resource.data.round
+            || (request.resource.data.round == resource.data.round + 1
+                && request.resource.data.status == 'playing'));
+
+      allow delete: if false;
+
+      // ---------- players ----------
+      match /players/{uid} {
+        allow read: if signedIn();
+
+        allow create: if signedIn()
+          && request.auth.uid == uid
+          && exists(gamePath(code))
+          && request.resource.data.keys().hasOnly(['name', 'joinedAt', 'card', 'round'])
+          && validName(request.resource.data.name)
+          && request.resource.data.card == []
+          && request.resource.data.round == 0
+          && request.resource.data.joinedAt == request.time;
+
+        allow update: if signedIn() && (
+          // A player can rename themselves, nothing else.
+          (request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+            && validName(request.resource.data.name))
+          ||
+          // The host deals a card: a fresh 25-square card for the current round.
+          (isHost(code)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['card', 'round'])
+            && request.resource.data.card is list
+            && request.resource.data.card.size() == 25
+            && request.resource.data.card[12] == 'FREE'
+            && gameAfter(code).status == 'playing'
+            && request.resource.data.round == gameAfter(code).round
+            && request.resource.data.round > resource.data.round)
+        );
+
+        allow delete: if signedIn() && request.auth.uid == uid;
+      }
+
+      // ---------- squares ----------
+      // Doc id is "{uid}_{0-9}", so each player can have at most 10.
+      match /squares/{sid} {
+        allow read: if signedIn();
+
+        allow create: if isPlayer(code)
+          && game(code).status == 'lobby'
+          && sid.matches(request.auth.uid + '_[0-9]')
+          && request.resource.data.keys().hasOnly(['text', 'submitterId', 'createdAt'])
+          && request.resource.data.submitterId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 60
+          && request.resource.data.createdAt == request.time;
+
+        allow update: if false;
+
+        // The submitter can delete their own; the host can remove any (before dealing).
+        allow delete: if signedIn()
+          && game(code).status == 'lobby'
+          && (resource.data.submitterId == request.auth.uid || isHost(code));
+      }
+
+      // ---------- marks ----------
+      // Doc id is "{round}_{ownerUid}_{index}".
+      match /marks/{markId} {
+        allow read: if signedIn();
+
+        allow create: if isPlayer(code) && validNewMark(code, markId);
+
+        allow update: if false;
+
+        // Card owner or the person who made the mark. No host override.
+        allow delete: if signedIn()
+          && (request.auth.uid == resource.data.owner
+              || request.auth.uid == resource.data.markedBy);
+      }
+
+      function validNewMark(code, markId) {
+        let m = request.resource.data;
+        let g = game(code);
+        let card = get(/databases/$(database)/documents/games/$(code)/players/$(m.owner)).data;
+        return m.keys().hasOnly(['owner', 'index', 'squareId', 'round', 'markedBy', 'markedByName', 'photoPath', 'groupId', 'at'])
+          && m.keys().hasAll(['owner', 'index', 'squareId', 'round', 'markedBy', 'photoPath', 'at'])
+          && m.markedBy == request.auth.uid
+          && g.status == 'playing'
+          && m.round == g.round
+          && m.index is int && m.index >= 0 && m.index <= 24 && m.index != 12
+          && markId == string(m.round) + '_' + m.owner + '_' + string(m.index)
+          // the mark must be at an index that card really has, for this round
+          && card.round == g.round
+          && card.card.size() == 25
+          && card.card[m.index] == m.squareId
+          && m.photoPath is string
+          && m.photoPath.matches('games/' + code + '/' + request.auth.uid + '/[0-9]+[.]jpg')
+          && (!('markedByName' in m) || (m.markedByName is string && m.markedByName.size() <= 20))
+          && (!('groupId' in m) || (m.groupId is string && m.groupId.size() <= 64))
+          && m.at == request.time;
+      }
+
+      // ---------- winners ----------
+      // Doc id is "{round}_{playerUid}". Any player's phone can record a bingo
+      // (or remove one that a removed mark broke); only the host confirms.
+      match /winners/{wid} {
+        allow read: if signedIn();
+
+        allow create: if isPlayer(code)
+          && request.resource.data.keys().hasOnly(['playerId', 'round', 'confirmed', 'at'])
+          && game(code).status == 'playing'
+          && request.resource.data.round == game(code).round
+          && wid == string(request.resource.data.round) + '_' + request.resource.data.playerId
+          && exists(/databases/$(database)/documents/games/$(code)/players/$(request.resource.data.playerId))
+          && request.resource.data.confirmed == null
+          && request.resource.data.at == request.time;
+
+        allow update: if isHost(code)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmed'])
+          && request.resource.data.confirmed is bool;
+
+        allow delete: if isPlayer(code);
+      }
+    }
+  }
+}
