@@ -108,9 +108,17 @@ service cloud.firestore {
 
         allow create: if isPlayer(code)
           && game(code).status == 'lobby'
-          && sid.matches(request.auth.uid + '_[0-9]')
           && request.resource.data.keys().hasOnly(['text', 'submitterId', 'createdAt'])
-          && request.resource.data.submitterId == request.auth.uid
+          && (
+            // a player's own square, max 10 (slots 0-9)
+            (sid.matches(request.auth.uid + '_[0-9]')
+              && request.resource.data.submitterId == request.auth.uid)
+            ||
+            // TESTING: the host can add up to 30 sample squares ("test_0".."test_29")
+            (isHost(code)
+              && sid.matches('test_([0-9]|[12][0-9])')
+              && request.resource.data.submitterId == 'test')
+          )
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 60

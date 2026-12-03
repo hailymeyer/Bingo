@@ -463,6 +463,7 @@ function subscribeMarks(round) {
 function onStatusChange(prev, g) {
   if (g.status === 'playing' && g.round !== prev.round) {
     toast('Cards are dealt. Good luck!', { kind: 'info' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     sound('deal');
     buzz([20, 40, 20]);
     S.uploads.clear();
@@ -472,6 +473,7 @@ function onStatusChange(prev, g) {
     toast('Game over!', { kind: 'info' });
   } else if (g.status === 'lobby' && prev.status !== 'lobby') {
     toast('Play again! Add or change squares while the host sets up.', { kind: 'info', duration: 5000 });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     $('#banner').innerHTML = '';
   }
 }
@@ -865,6 +867,55 @@ async function addSquare(text) {
     submitterId: S.uid,
     createdAt: fs.serverTimestamp(),
   });
+}
+
+// TESTING: sample squares so one person can try the whole game alone.
+// Remove this, the #testSquaresBtn button and its wiring when no longer needed.
+const TEST_SQUARES = [
+  // On a trip
+  'Someone asleep with their mouth open',
+  'Out-of-state license plate',
+  'Billboard for a personal injury lawyer',
+  'Gas station snack haul',
+  'Road construction slowdown',
+  'Someone singing along to the radio',
+  'Cows in a field',
+  '“Are we there yet?”',
+  // At a nice dinner
+  'Someone takes a photo of their food',
+  'Wine glass toast',
+  'Staff sings happy birthday',
+  'Someone sends food back',
+  'Phone face-down on the table',
+  'Dessert with a sparkler or candle',
+  'Someone mispronounces a menu item',
+  'Fight over who pays the bill',
+  // At a Christmas country concert
+  'Cowboy hat with Christmas lights',
+  'Ugly Christmas sweater',
+  'Santa hat on a cowboy',
+  'Someone line dancing in the aisle',
+  'Fan singing louder than the band',
+  'Boots with jingle bells',
+  'Fake snow falling on stage',
+  'Light-up necklace or headband',
+];
+
+async function addTestSquares() {
+  const todo = TEST_SQUARES.map((text, i) => ({ id: `test_${i}`, text })).filter((t) => !S.squares.has(t.id));
+  if (!todo.length) return toast('The test squares are already in the pool.');
+  const res = await Promise.allSettled(
+    todo.map((t) =>
+      fs.setDoc(fs.doc(db, 'games', S.code, 'squares', t.id), {
+        text: t.text,
+        submitterId: 'test',
+        createdAt: fs.serverTimestamp(),
+      }),
+    ),
+  );
+  const failed = res.filter((r) => r.status === 'rejected');
+  if (failed.length === todo.length) errorToast(failed[0].reason, 'Could not add the test squares.');
+  else toast(`Added ${todo.length - failed.length} test squares.`);
 }
 
 function shuffle(arr) {
@@ -1412,6 +1463,15 @@ function setupStatic() {
       await deal(true);
     } catch (err) {
       errorToast(err);
+    }
+  };
+  $('#testSquaresBtn').onclick = async () => {
+    const btn = $('#testSquaresBtn');
+    btn.disabled = true;
+    try {
+      await addTestSquares();
+    } finally {
+      btn.disabled = false;
     }
   };
   $('#endBtn').onclick = endGame;

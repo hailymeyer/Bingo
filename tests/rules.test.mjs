@@ -39,6 +39,14 @@ await t('amy cannot submit in bob slot', assertFails(setDoc(doc(A, 'games', C, '
 await t('bob cannot delete amy square', assertFails(deleteDoc(doc(B, 'games', C, 'squares', 'amy_9'))));
 await t('host removes amy square', assertSucceeds(deleteDoc(doc(H, 'games', C, 'squares', 'amy_9'))));
 await t('amy deletes own square', assertSucceeds(deleteDoc(doc(A, 'games', C, 'squares', 'amy_0'))));
+// test squares (host-only sample pool)
+const ts = (text, by = 'test') => ({ text, submitterId: by, createdAt: serverTimestamp() });
+await t('host adds test_0', assertSucceeds(setDoc(doc(H, 'games', C, 'squares', 'test_0'), ts('Cow'))));
+await t('host adds test_29', assertSucceeds(setDoc(doc(H, 'games', C, 'squares', 'test_29'), ts('Hat'))));
+await t('host cannot add test_30', assertFails(setDoc(doc(H, 'games', C, 'squares', 'test_30'), ts('x'))));
+await t('test square must say submitter test', assertFails(setDoc(doc(H, 'games', C, 'squares', 'test_1'), ts('x', 'host'))));
+await t('non-host cannot add test squares', assertFails(setDoc(doc(A, 'games', C, 'squares', 'test_2'), ts('x'))));
+await t('host removes test square', assertSucceeds(deleteDoc(doc(H, 'games', C, 'squares', 'test_29'))));
 // fill pool
 await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
