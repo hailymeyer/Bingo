@@ -1,6 +1,7 @@
 import { PATTERNS, PATTERN_KEYS, progress, previewSet } from './patterns.js';
 import { downscale } from './image.js';
 import { sound, confetti, unlockAudio, isMuted, setMuted, buzz } from './fx.js';
+import { LOGO_SVG } from './logo.js';
 
 // ---------------------------------------------------------------------------
 // Small DOM helpers
@@ -1277,10 +1278,10 @@ function shareLink() {
 
 async function share() {
   const url = shareLink();
-  const text = `Join my Photo Bingo game (code ${S.code})`;
+  const text = `Join my Judgy BINGO game (code ${S.code}). Bring your judgment.`;
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'Photo Bingo', text, url });
+      await navigator.share({ title: 'Judgy BINGO for Shitty People', text, url });
       return;
     } catch (e) {
       if (e.name === 'AbortError') return;
@@ -1295,6 +1296,8 @@ async function share() {
 }
 
 function setupStatic() {
+  // Each copy needs its own SVG ids (a gradient in a hidden copy wouldn't render).
+  document.querySelectorAll('.logo-slot').forEach((slot, i) => (slot.innerHTML = LOGO_SVG.replaceAll('lg-', `lg${i}-`)));
   document.addEventListener('pointerdown', unlockAudio, { once: true });
 
   const mute = $('#muteBtn');

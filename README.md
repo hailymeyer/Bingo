@@ -1,4 +1,4 @@
-# 📸 Photo Bingo
+# 🙄 Judgy BINGO for Shitty People
 
 A phone-first bingo game for a group of friends. One person hosts and shares a link,
 everyone adds squares, the host deals cards, and you mark a square by taking a photo of it.

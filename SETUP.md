@@ -1,4 +1,4 @@
-# Photo Bingo: setup steps (phone-friendly)
+# Judgy BINGO: setup steps (phone-friendly)
 
 You only need to do these once. Each step works in a phone browser.
 **Tip:** the Firebase and Google Cloud consoles are easier with **“Desktop site”** turned on

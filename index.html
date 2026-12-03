@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#5b3df5">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="description" content="Photo Bingo: a bingo game for friends where every square needs a photo.">
-  <title>Photo Bingo</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B8%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Judgy BINGO for Shitty People: photo bingo for friends. Every square needs photo proof.">
+  <meta name="apple-mobile-web-app-title" content="Judgy BINGO">
+  <title>Judgy BINGO for Shitty People</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%99%84%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -15,7 +17,7 @@
   <div id="offline" class="offline hidden">You’re offline. Changes will sync when you reconnect.</div>
 
   <header class="topbar">
-    <button id="homeBtn" class="brand">📸 Photo Bingo</button>
+    <button id="homeBtn" class="brand" aria-label="Judgy BINGO for Shitty People, home"><span class="brand-main">Judgy <b>BINGO</b></span><span class="brand-sub">for Shitty People</span></button>
     <button id="codeChip" class="code-chip" aria-label="Share game link"></button>
     <button id="muteBtn" class="icon-btn" aria-label="Sound on/off">🔊</button>
   </header>
@@ -29,8 +31,8 @@
     <!-- Home: create or join -->
     <section id="screen-home" class="screen hidden">
       <div class="hero">
-        <h1>Photo Bingo</h1>
-        <p class="muted">Everyone adds squares, everyone gets a card, and every mark needs a photo.</p>
+        <div class="logo-slot"></div>
+        <p class="tagline">Add squares, get a card, prove every mark with a photo. <strong>Judge accordingly.</strong></p>
       </div>
       <form id="createForm" class="panel">
         <label for="homeName">Your name</label>
@@ -49,6 +51,7 @@
 
     <!-- Join a specific game -->
     <section id="screen-join" class="screen hidden">
+      <div class="hero hero-small"><div class="logo-slot"></div></div>
       <form id="joinForm" class="panel">
         <h2 id="joinTitle">Join game</h2>
         <p id="joinHost" class="muted"></p>
