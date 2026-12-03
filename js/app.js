@@ -772,8 +772,7 @@ function renderPlay() {
         extra = '<span class="star">★</span>';
       } else if (m) {
         cls += ' marked';
-        extra = '<span class="check">✓</span>';
-        if (m.markedBy !== S.uid) extra += `<span class="by" title="${esc(m.markedByName)}">${esc(initial(m.markedByName))}</span>`;
+        if (m.markedBy !== S.uid) extra = `<span class="by" title="${esc(m.markedByName)}">${esc(initial(m.markedByName))}</span>`;
       } else if (up && up.status === 'uploading') {
         cls += ' uploading';
         extra = '<span class="spinner"></span>';

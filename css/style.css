@@ -176,13 +176,7 @@ input:focus, select:focus { outline: none; border-color: var(--brand); }
   overflow-wrap: anywhere; hyphens: auto;
 }
 .cell:active { transform: scale(.96); }
-.cell.marked { background: var(--brand-soft); color: #3a2a99; }
-.cell.marked .txt { opacity: .55; }
-.cell .check {
-  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-size: 2.2em; color: var(--brand); font-weight: 900; pointer-events: none;
-  text-shadow: 0 0 6px #fff;
-}
+.cell.marked { background: #b9a6ff; color: #1d1155; }
 .cell .by {
   position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%;
   background: var(--gold); color: #3b2600; font-size: 10px; font-weight: 900;
@@ -192,7 +186,7 @@ input:focus, select:focus { outline: none; border-color: var(--brand); }
 .cell.free .txt { opacity: 1; }
 .cell .star { position: absolute; bottom: 4px; font-size: 1.2em; }
 .cell.win { box-shadow: inset 0 0 0 3px var(--gold); }
-.cell.win.marked { background: #fff1c2; }
+.cell.win.marked { background: #ffd166; color: #3b2600; }
 .cell.uploading .txt { opacity: .35; }
 .cell.uploading .spinner { position: absolute; }
 .cell.failed { background: var(--bad-soft); }
