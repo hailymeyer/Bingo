@@ -169,6 +169,27 @@ service cloud.firestore {
           && m.at == request.time;
       }
 
+      // ---------- texts from "Emmett" ----------
+      // The host sends a fake text to one player. text '' = recipient picks a
+      // random message. Only the recipient (and the host) can read it.
+      match /texts/{tid} {
+        allow read: if signedIn()
+          && (resource.data.to == request.auth.uid || isHost(code));
+
+        allow create: if isHost(code)
+          && request.resource.data.keys().hasOnly(['to', 'text', 'at'])
+          && request.resource.data.to is string
+          && exists(/databases/$(database)/documents/games/$(code)/players/$(request.resource.data.to))
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 300
+          && request.resource.data.at == request.time;
+
+        allow update: if false;
+
+        allow delete: if signedIn()
+          && (resource.data.to == request.auth.uid || isHost(code));
+      }
+
       // ---------- winners ----------
       // Doc id is "{round}_{playerUid}". Any player's phone can record a bingo
       // (or remove one that a removed mark broke); only the host confirms.

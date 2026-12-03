@@ -107,6 +107,20 @@ await t('host confirms', assertSucceeds(updateDoc(doc(H, 'games', C, 'winners', 
 await t('host cannot edit other winner fields', assertFails(updateDoc(doc(H, 'games', C, 'winners', '1_amy'), { round: 5 })));
 await t('player removes broken bingo', assertSucceeds(deleteDoc(doc(B, 'games', C, 'winners', '1_amy'))));
 
+// texts from "Emmett" (host-only sender, recipient-only reader)
+const tx = (to, text = '') => ({ to, text, at: serverTimestamp() });
+await t('host texts amy', assertSucceeds(setDoc(doc(H, 'games', C, 'texts', 't1'), tx('amy', 'Hi {name}'))));
+await t('host texts bob (random)', assertSucceeds(setDoc(doc(H, 'games', C, 'texts', 't2'), tx('bob'))));
+await t('non-host cannot send texts', assertFails(setDoc(doc(A, 'games', C, 'texts', 't3'), tx('bob', 'x'))));
+await t('cannot text a non-player', assertFails(setDoc(doc(H, 'games', C, 'texts', 't4'), tx('zed', 'x'))));
+await t('text too long', assertFails(setDoc(doc(H, 'games', C, 'texts', 't5'), tx('amy', 'x'.repeat(301)))));
+await t('amy reads her text', assertSucceeds(getDoc(doc(A, 'games', C, 'texts', 't1'))));
+await t('bob cannot read amy text', assertFails(getDoc(doc(B, 'games', C, 'texts', 't1'))));
+await t('host can read texts', assertSucceeds(getDoc(doc(H, 'games', C, 'texts', 't1'))));
+await t('texts cannot be edited', assertFails(updateDoc(doc(H, 'games', C, 'texts', 't1'), { text: 'y' })));
+await t('bob cannot delete amy text', assertFails(deleteDoc(doc(B, 'games', C, 'texts', 't1'))));
+await t('amy deletes her text', assertSucceeds(deleteDoc(doc(A, 'games', C, 'texts', 't1'))));
+
 // game status
 await t('non-host cannot end game', assertFails(updateDoc(doc(A, 'games', C), { status: 'finished' })));
 await t('host cannot change hostId', assertFails(updateDoc(doc(H, 'games', C), { hostId: 'amy' })));

@@ -147,7 +147,6 @@ export function showAd() {
     el.classList.remove('in');
     setTimeout(() => el.remove(), 250);
     showing = false;
-    window.dispatchEvent(new Event('pb:adclosed'));
   };
   const onKey = (e) => {
     if (e.key === 'Escape') close();

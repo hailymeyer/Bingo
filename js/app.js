@@ -3,7 +3,7 @@ import { downscale } from './image.js';
 import { sound, confetti, unlockAudio, isMuted, setMuted, buzz } from './fx.js';
 import { LOGO_SVG } from './logo.js';
 import { initAds, adBusy } from './ad.js';
-import { initTexts } from './textmsg.js';
+import { initTexts, showText, MESSAGES } from './textmsg.js';
 
 // ---------------------------------------------------------------------------
 // Small DOM helpers
@@ -148,6 +148,7 @@ const S = {
   deletingWinner: new Set(),
   myDeletes: new Set(),
   bannerSeen: new Set(),
+  shownTexts: new Set(),
   revealOpen: null,
 };
 
@@ -402,6 +403,24 @@ function enterGame(code) {
         schedule();
       },
       (e) => console.error(e),
+    ),
+  );
+
+  // Texts "from Emmett" sent to me by the host. Show each once, then delete it.
+  S.unsubs.push(
+    fs.onSnapshot(
+      fs.query(fs.collection(db, 'games', code, 'texts'), fs.where('to', '==', S.uid)),
+      (snap) => {
+        for (const d of snap.docs) {
+          if (S.shownTexts.has(d.id)) continue;
+          S.shownTexts.add(d.id);
+          const t = d.data({ serverTimestamps: 'estimate' });
+          const age = t.at && t.at.toMillis ? Date.now() - t.at.toMillis() : 0;
+          if (age < 60 * 60 * 1000) showText(t.text || '');
+          fs.deleteDoc(d.ref).catch(() => {});
+        }
+      },
+      (e) => console.warn('texts', e),
     ),
   );
 
@@ -1291,6 +1310,87 @@ async function setConfirmed(wid, val) {
 }
 
 // ---------------------------------------------------------------------------
+// Host's secret "Emmett's phone": send fake texts to chosen players.
+// Opened by tapping the HOST badge in a host panel.
+// ---------------------------------------------------------------------------
+function openEmmettPanel() {
+  if (!isHost()) return;
+  const players = sortedPlayers();
+  const short = (m) => {
+    const t = m.replaceAll('{name}', '___');
+    return t.length > 64 ? t.slice(0, 62) + '…' : t;
+  };
+  openModal(
+    `<button class="icon-btn close" data-act="close" aria-label="Close">✕</button>
+     <h3>📱 Emmett’s phone</h3>
+     <p class="muted small">Send a text as Emmett Hall. Only the players you pick see it, and they don’t see who sent it.</p>
+     <h4>To</h4>
+     <div class="choices">
+       <label class="choice"><input type="checkbox" id="emAll"> <span><strong>Everyone</strong></span></label>
+       ${players
+         .map(
+           (p) =>
+             `<label class="choice"><input type="checkbox" class="em-to" value="${esc(p.id)}"> <span>${esc(p.name)}${p.id === S.uid ? ' <span class="muted">(you)</span>' : ''}</span></label>`,
+         )
+         .join('')}
+     </div>
+     <h4>Message</h4>
+     <div class="choices">
+       <label class="choice"><input type="radio" name="em" value="random" checked> <span>🎲 Random (different for each player)</span></label>
+       <label class="choice"><input type="radio" name="em" value="pick"> <span>Pick one</span></label>
+       <select id="emPick" class="hidden">${MESSAGES.map((m, i) => `<option value="${i}">${esc(short(m))}</option>`).join('')}</select>
+       <label class="choice"><input type="radio" name="em" value="own"> <span>Write my own</span></label>
+       <textarea id="emOwn" class="hidden" maxlength="300" rows="3" placeholder="Type {name} where their name should go"></textarea>
+     </div>
+     <div class="row">
+       <button class="btn ghost" data-act="cancel">Cancel</button>
+       <button class="btn primary" data-act="send">Send text</button>
+     </div>`,
+    'full',
+  );
+  const m = $('#modal');
+  const all = m.querySelector('#emAll');
+  const tos = [...m.querySelectorAll('.em-to')];
+  all.onchange = () => tos.forEach((c) => (c.checked = all.checked));
+  tos.forEach((c) => (c.onchange = () => (all.checked = tos.every((x) => x.checked))));
+  m.querySelectorAll('input[name="em"]').forEach((r) => {
+    r.onchange = () => {
+      const v = m.querySelector('input[name="em"]:checked').value;
+      m.querySelector('#emPick').classList.toggle('hidden', v !== 'pick');
+      m.querySelector('#emOwn').classList.toggle('hidden', v !== 'own');
+      if (v === 'own') m.querySelector('#emOwn').focus();
+    };
+  });
+  m.querySelector('[data-act="close"]').onclick = () => closeModal();
+  m.querySelector('[data-act="cancel"]').onclick = () => closeModal();
+  m.querySelector('[data-act="send"]').onclick = async () => {
+    const to = tos.filter((c) => c.checked).map((c) => c.value);
+    if (!to.length) return toast('Pick at least one player.');
+    const mode = m.querySelector('input[name="em"]:checked').value;
+    let text = '';
+    if (mode === 'pick') text = MESSAGES[Number(m.querySelector('#emPick').value)];
+    if (mode === 'own') {
+      text = m.querySelector('#emOwn').value.trim().slice(0, 300);
+      if (!text) return toast('Write a message first.');
+    }
+    const btn = m.querySelector('[data-act="send"]');
+    btn.disabled = true;
+    const res = await Promise.allSettled(
+      to.map((uid) =>
+        withTimeout(fs.addDoc(fs.collection(db, 'games', S.code, 'texts'), { to: uid, text, at: fs.serverTimestamp() })),
+      ),
+    );
+    const failed = res.filter((r) => r.status === 'rejected');
+    if (failed.length === res.length) {
+      btn.disabled = false;
+      return errorToast(failed[0].reason, 'Could not send the text.');
+    }
+    closeModal();
+    toast(`Texted ${res.length - failed.length} player${res.length - failed.length === 1 ? '' : 's'} as Emmett 🤫`);
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Cleanup, end, play again (phase 8)
 // ---------------------------------------------------------------------------
 async function deleteGameFolder(code) {
@@ -1476,6 +1576,7 @@ function setupStatic() {
       btn.disabled = false;
     }
   };
+  document.querySelectorAll('.host-secret').forEach((b) => (b.onclick = openEmmettPanel));
   $('#endBtn').onclick = endGame;
   $('#againBtn').onclick = playAgain;
   $('#newGameBtn').onclick = async () => {
