@@ -2,6 +2,7 @@ import { PATTERNS, PATTERN_KEYS, progress, previewSet } from './patterns.js';
 import { downscale } from './image.js';
 import { sound, confetti, unlockAudio, isMuted, setMuted, buzz } from './fx.js';
 import { LOGO_SVG } from './logo.js';
+import { initAds, adBusy } from './ad.js';
 
 // ---------------------------------------------------------------------------
 // Small DOM helpers
@@ -151,6 +152,7 @@ const S = {
 
 async function boot() {
   setupStatic();
+  initAds();
   try {
     F = await import('./firebase.js');
   } catch (e) {
@@ -909,6 +911,7 @@ let captureIndex = null;
 
 function startCapture(i) {
   captureIndex = i;
+  adBusy(); // no ad while the camera is open
   const input = $('#cameraInput');
   input.value = '';
   input.click();
@@ -1435,6 +1438,7 @@ function setupStatic() {
 
   $('#cameraInput').onchange = (e) => {
     const f = e.target.files && e.target.files[0];
+    adBusy(0);
     if (f) onPhotoChosen(f);
   };
 

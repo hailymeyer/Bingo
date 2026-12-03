@@ -38,3 +38,7 @@ host has no override.
 Photos are stored at `games/{code}/{uid}/{timestamp}.jpg`.
 
 For local testing with the Firebase emulators, open the site with `?emulator` in the URL.
+
+**Sponsor ad:** `js/ad.js` shows a full-screen Premier Duo Permanent Lighting ad at a random time about once an hour
+(45–75 min apart). It must be watched for 10 seconds before it can be closed, and tapping it opens the website.
+Photos are in `img/ad/`. To preview it right away, add `?ad` to the URL: https://hailymeyer.github.io/Bingo/?ad
