@@ -687,7 +687,7 @@ function renderLobby() {
     .map((p) => {
       const n = counts.get(p.id) || 0;
       const done = n >= TARGET_SQUARES;
-      return `<li><span class="avatar">${esc(initial(p.name))}</span><span class="pname">${esc(p.name)}${p.id === S.uid ? ' <span class="muted">(you)</span>' : ''}${p.id === g.hostId ? ' <span class="tag">host</span>' : ''}</span><span class="count ${done ? 'ok' : ''}">${n}/${MAX_SQUARES}${done ? ' ✓' : ''}</span></li>`;
+      return `<li><span class="avatar">${esc(initial(p.name))}</span><span class="pname">${esc(p.name)}${p.id === S.uid ? ' <span class="muted">(you)</span>' : ''}${p.id === g.hostId ? ' <button type="button" class="tag host-secret">host</button>' : ''}</span><span class="count ${done ? 'ok' : ''}">${n}/${MAX_SQUARES}${done ? ' ✓' : ''}</span></li>`;
     })
     .join('');
   $('#playerCount').textContent = `${S.players.size} player${S.players.size === 1 ? '' : 's'}`;
@@ -1576,7 +1576,10 @@ function setupStatic() {
       btn.disabled = false;
     }
   };
-  document.querySelectorAll('.host-secret').forEach((b) => (b.onclick = openEmmettPanel));
+  // The HOST badges secretly open Emmett's phone (only does anything for the host).
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.host-secret')) openEmmettPanel();
+  });
   $('#endBtn').onclick = endGame;
   $('#againBtn').onclick = playAgain;
   $('#newGameBtn').onclick = async () => {
