@@ -19,6 +19,27 @@ const MIN_POOL = 24;
 const MAX_SQUARES = 10;
 const TARGET_SQUARES = 8;
 
+// Firestore waits forever when it can't reach the server (or the database
+// doesn't exist), so give up after a while with a clear message.
+function withTimeout(promise, ms = 15000) {
+  let t;
+  const timeout = new Promise((_, reject) => {
+    t = setTimeout(
+      () =>
+        reject(
+          Object.assign(new Error('timeout'), {
+            code: 'timeout',
+            userMessage: navigator.onLine
+              ? "Couldn't reach the game server. Check your connection and try again. (If this keeps happening, the Firebase database may not be set up.)"
+              : 'No connection. Try again when you have signal.',
+          }),
+        ),
+      ms,
+    );
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(t));
+}
+
 function show(screen) {
   for (const el of document.querySelectorAll('.screen')) el.classList.toggle('hidden', el.id !== `screen-${screen}`);
 }
@@ -55,7 +76,8 @@ function errorToast(e, fallback = 'Something went wrong. Try again.') {
   console.error(e);
   let msg = fallback;
   const code = e && e.code ? String(e.code) : '';
-  if (code.includes('permission-denied') || code.includes('unauthorized')) msg = "That isn't allowed right now.";
+  if (e && e.code === 'timeout') msg = e.userMessage;
+  else if (code.includes('permission-denied') || code.includes('unauthorized')) msg = "That isn't allowed right now.";
   else if (code.includes('unavailable') || code.includes('retry-limit') || !navigator.onLine)
     msg = 'No connection. Try again when you have signal.';
   else if (e && e.userMessage) msg = e.userMessage;
@@ -176,14 +198,14 @@ async function route() {
   show('loading');
   $('#screen-loading').innerHTML = '<div class="spinner big"></div>';
   try {
-    const g = await fs.getDoc(fs.doc(db, 'games', code));
+    const g = await withTimeout(fs.getDoc(fs.doc(db, 'games', code)));
     if (!g.exists()) {
       toast(`No game with code ${code}.`, { kind: 'error' });
       history.replaceState(null, '', location.pathname);
       showHome();
       return;
     }
-    const me = await fs.getDoc(fs.doc(db, 'games', code, 'players', S.uid));
+    const me = await withTimeout(fs.getDoc(fs.doc(db, 'games', code, 'players', S.uid)));
     if (me.exists()) enterGame(code);
     else showJoin(code, g.data());
   } catch (e) {
@@ -255,17 +277,17 @@ async function createGame(name) {
   for (let attempt = 0; attempt < 6; attempt++) {
     const code = newCode();
     const ref = fs.doc(db, 'games', code);
-    const existing = await fs.getDoc(ref);
+    const existing = await withTimeout(fs.getDoc(ref));
     if (existing.exists()) continue;
     try {
-      await fs.setDoc(ref, {
+      await withTimeout(fs.setDoc(ref, {
         hostId: S.uid,
         hostName: name,
         status: 'lobby',
         pattern: 'line',
         round: 0,
         createdAt: fs.serverTimestamp(),
-      });
+      }));
     } catch (e) {
       if (String(e.code).includes('permission-denied')) continue; // code was taken
       throw e;
@@ -280,11 +302,11 @@ async function createGame(name) {
 async function joinGame(code, name) {
   localStorage.setItem('pb.name', name);
   const ref = fs.doc(db, 'games', code, 'players', S.uid);
-  const snap = await fs.getDoc(ref);
+  const snap = await withTimeout(fs.getDoc(ref));
   if (snap.exists()) {
-    if (snap.data().name !== name) await fs.updateDoc(ref, { name });
+    if (snap.data().name !== name) await withTimeout(fs.updateDoc(ref, { name }));
   } else {
-    await fs.setDoc(ref, { name, joinedAt: fs.serverTimestamp(), card: [], round: 0 });
+    await withTimeout(fs.setDoc(ref, { name, joinedAt: fs.serverTimestamp(), card: [], round: 0 }));
   }
 }
 
