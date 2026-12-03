@@ -42,3 +42,7 @@ For local testing with the Firebase emulators, open the site with `?emulator` in
 **Sponsor ad:** `js/ad.js` shows a full-screen Premier Duo Permanent Lighting ad at a random time about once an hour
 (45–75 min apart). It must be watched for 10 seconds before it can be closed, and tapping it opens the website.
 Photos are in `img/ad/`. To preview it right away, add `?ad` to the URL: https://hailymeyer.github.io/Bingo/?ad
+
+**Text from Emmett:** `js/textmsg.js` drops a fake iPhone Messages notification from "Emmett Hall" 4–6 minutes after
+the sponsor ad closes. Each player gets a random message (no repeats until they've seen all 16), addressed to them by name.
+Tap or swipe up to dismiss; it also leaves on its own after 9 seconds. Preview: https://hailymeyer.github.io/Bingo/?text

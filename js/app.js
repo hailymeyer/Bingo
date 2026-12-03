@@ -3,6 +3,7 @@ import { downscale } from './image.js';
 import { sound, confetti, unlockAudio, isMuted, setMuted, buzz } from './fx.js';
 import { LOGO_SVG } from './logo.js';
 import { initAds, adBusy } from './ad.js';
+import { initTexts } from './textmsg.js';
 
 // ---------------------------------------------------------------------------
 // Small DOM helpers
@@ -153,6 +154,7 @@ const S = {
 async function boot() {
   setupStatic();
   initAds();
+  initTexts();
   try {
     F = await import('./firebase.js');
   } catch (e) {

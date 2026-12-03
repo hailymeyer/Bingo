@@ -55,6 +55,10 @@ export function sound(name) {
     case 'bingo':
       [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.22, 'square', 0.08));
       break;
+    case 'text':
+      tone(1320, 0, 0.09, 'sine', 0.12);
+      tone(1760, 0.11, 0.12, 'sine', 0.12);
+      break;
     case 'deal':
       for (let i = 0; i < 5; i++) tone(300 + i * 60, i * 0.05, 0.06, 'triangle', 0.08);
       break;
