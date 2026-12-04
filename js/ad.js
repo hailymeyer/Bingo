@@ -3,10 +3,9 @@
 //   across reloads in localStorage.
 // - Has to be watched for 10 seconds (time only counts while the page is
 //   visible) before it can be closed.
-// - Tapping anywhere on the ad opens the website in a new tab.
+// - The ad is not a link: tapping it does nothing.
 // - Add ?ad to the URL to see it right away.
 
-const SITE = 'https://www.premierduopermanentlighting.com/';
 const KEY = 'pb.ad.next';
 const MIN = 60 * 1000;
 const WATCH_MS = 10 * 1000;
@@ -91,7 +90,7 @@ export function showAd() {
         <span class="ad-count">10</span>
       </button>
     </div>
-    <a class="ad-body" href="${SITE}" target="_blank" rel="noopener">
+    <div class="ad-body">
       <img class="ad-logo" src="img/ad/logo.jpg" alt="Premier Duo Permanent Lighting">
       <div class="ad-stage">
         ${SLIDES.map((s, i) => `<figure class="ad-slide${i === 0 ? ' on' : ''}"><img src="${s.src}" alt=""><figcaption>${s.caption}</figcaption></figure>`).join('')}
@@ -99,9 +98,9 @@ export function showAd() {
       </div>
       <h2 class="ad-head">Your home, in a <em>new light.</em></h2>
       <p class="ad-sub">Permanent roofline lighting for Macomb and Western Illinois. One install, any color, run from your phone.</p>
-      <span class="ad-cta">Request my lighting quote <span aria-hidden="true">↗</span></span>
+      <span class="ad-cta">Request my lighting quote</span>
       <span class="ad-url">premierduopermanentlighting.com</span>
-    </a>`;
+    </div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('in'));
 
