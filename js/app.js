@@ -1,6 +1,7 @@
 import { PATTERNS, PATTERN_KEYS, progress, previewSet } from './patterns.js';
 import { downscale } from './image.js';
 import { sound, confetti, unlockAudio, isMuted, setMuted, buzz } from './fx.js';
+import { setScene, setMusicOn, musicOn, jingle } from './music.js';
 import { LOGO_SVG } from './logo.js';
 import { initAds, adBusy } from './ad.js';
 import { initTexts, showText, MESSAGES } from './textmsg.js';
@@ -45,6 +46,8 @@ function withTimeout(promise, ms = 15000) {
 
 function show(screen) {
   for (const el of document.querySelectorAll('.screen')) el.classList.toggle('hidden', el.id !== `screen-${screen}`);
+  if (screen === 'home' || screen === 'join') setScene('theme');
+  else if (screen === 'loading') setScene('quiet');
 }
 
 // ---------------------------------------------------------------------------
@@ -522,7 +525,7 @@ function onStatusChange(prev, g) {
   if (g.status === 'playing' && g.round !== prev.round) {
     toast('Cards are dealt. Good luck!', { kind: 'info' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    sound('deal');
+    jingle('drama');
     buzz([20, 40, 20]);
     S.uploads.clear();
     S.bannerSeen.clear();
@@ -620,6 +623,7 @@ function onWinnerChanges(prev) {
       showBingoBanner(w);
     } else if (old && old.confirmed !== w.confirmed && w.confirmed !== null) {
       const who = w.playerId === S.uid ? 'Your' : `${playerName(w.playerId)}'s`;
+      if (!w.confirmed) jingle('sad');
       toast(`${who} bingo was ${w.confirmed ? 'confirmed ✅' : 'rejected ❌'} by the host`, {
         kind: w.confirmed ? 'info' : 'error',
       });
@@ -653,7 +657,7 @@ function showBingoBanner(w) {
   el.querySelector('[data-act="x"]').onclick = () => el.remove();
   $('#banner').prepend(el);
   confetti(mine ? 220 : 140);
-  sound('bingo');
+  jingle('fanfare');
   buzz([60, 40, 60, 40, 120]);
 }
 
@@ -687,6 +691,7 @@ function render() {
     showJoin(code, game || {});
     return;
   }
+  setScene(S.game.status === 'lobby' ? 'theme' : 'quiet');
   if (S.game.status === 'lobby') {
     $('#view-lobby').classList.remove('hidden');
     $('#view-play').classList.add('hidden');
@@ -1500,6 +1505,21 @@ function setupStatic() {
     unlockAudio();
     setMuted(!isMuted());
     paintMute();
+  };
+  const music = $('#musicBtn');
+  const paintMusic = () => {
+    music.classList.toggle('off', !musicOn());
+    music.setAttribute('aria-pressed', String(musicOn()));
+  };
+  paintMusic();
+  music.onclick = () => {
+    unlockAudio();
+    setMusicOn(!musicOn());
+    if (musicOn() && isMuted()) {
+      setMuted(false);
+      paintMute();
+    }
+    paintMusic();
   };
 
   $('#homeBtn').onclick = () => {

@@ -51,3 +51,7 @@ only the recipient and the host can read. Preview one: https://hailymeyer.github
 ## Home Screen app
 
 `manifest.webmanifest`, the icons and the iPhone launch screens in `img/app/` make the site open full screen, like an app, when it's added to a Home Screen. The start screen shows a "Make it an app" tip with the steps (hidden once installed or dismissed). `img/app/icon.svg` is the icon's source.
+
+## Music
+
+`js/music.js` plays an original, generated game-show theme (no audio files) on the start, join and lobby screens, and goes quiet once cards are dealt. Stingers: dun-dun-DUNNN when cards are dealt, a fanfare for a bingo, and a sad trombone when the host rejects one. 🎵 in the header turns the theme on/off; 🔇 silences everything.

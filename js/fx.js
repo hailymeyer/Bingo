@@ -3,12 +3,16 @@
 let ctx = null;
 let muted = localStorage.getItem('pb.muted') === '1';
 
+export function audioCtx() {
+  return ctx;
+}
 export function isMuted() {
   return muted;
 }
 export function setMuted(m) {
   muted = m;
   localStorage.setItem('pb.muted', m ? '1' : '0');
+  window.dispatchEvent(new Event('pb:mute'));
 }
 
 // Browsers only allow audio after a user gesture; call this from a tap.
@@ -16,6 +20,7 @@ export function unlockAudio() {
   try {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();
+    window.dispatchEvent(new Event('pb:audio'));
   } catch (e) {
     ctx = null;
   }

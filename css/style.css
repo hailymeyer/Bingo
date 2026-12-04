@@ -471,3 +471,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .install-tip ol { margin: 8px 0 0; padding-left: 22px; line-height: 1.7; }
 .install-tip .icon-btn { color: var(--muted); background: none; }
 .install-tip .ios-share { width: 18px; height: 18px; vertical-align: -3px; color: #0a84ff; }
+
+/* Music on/off */
+.music-btn { position: relative; }
+.music-btn.off { opacity: .55; }
+.music-btn.off::after { content: ''; position: absolute; left: 10px; right: 10px; top: 50%; height: 2.5px; background: #fff; border-radius: 2px; transform: rotate(-45deg); }
