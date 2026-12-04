@@ -52,10 +52,7 @@ export const MESSAGES = [
   // Social media "celebrity"
   'Did you see my last TikTok, {name}? 14 views. Basically viral. Like and subscribe for lighting tips.',
   'Heads up {name}: I’m filming your install for my followers. All 37 of them are VERY invested.',
-  'Influencer discount! Tag me in your Christmas lights post and I’ll consider it payment. (I still need cash.)',
   'I’m kind of a big deal online, {name}. My mom shared my reel TWICE.',
-  'Can’t talk, going live for my fans. It’s me, a ladder, and a lot of hesitation. 🎥',
-  'Can you leave me a 5-star review? I’m building my personal brand. Also my ladder skills. Mostly my brand.',
 ];
 
 let showing = false;
