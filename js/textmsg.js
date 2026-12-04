@@ -31,7 +31,6 @@ export const MESSAGES = [
   'Hey {name}, I’m licensed, insured, and bonded! Well… bonded OUT. My lawyer says the licensed and insured parts are “in progress.” 📜',
   // Power couple
   'People call us a power couple. Mostly because I keep borrowing their outlets.',
-  'Premier DUO. She’s the premier. I’m the duo.',
   // Work ethic & job hopping
   'My résumé is longer than your roofline, {name}. I’ve had 40 jobs since June.',
   'Permanent lighting: the first permanent thing in my entire career. 🙏',
