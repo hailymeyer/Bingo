@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Home Screen icon source. PNGs in this folder are rendered from it. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="70%">
+      <stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#ffa63d"/><stop offset="1" stop-color="#ff6a3d"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#b98cff"/><stop offset="1" stop-color="#6a2fd6"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g fill="#fff3b0" opacity=".5">
+    <path d="M512,500 L1612,500 L1601,655Z M512,500 L1558,840 L1500,984Z M512,500 L1402,1147 L1302,1266Z M512,500 L1159,1390 L1027,1472Z M512,500 L852,1546 L701,1584Z M512,500 L512,1600 L357,1589Z M512,500 L172,1546 L28,1488Z M512,500 L-135,1390 L-254,1290Z M512,500 L-378,1147 L-460,1015Z M512,500 L-534,840 L-572,689Z M512,500 L-588,500 L-577,345Z M512,500 L-534,160 L-476,16Z M512,500 L-378,-147 L-278,-266Z M512,500 L-135,-390 L-3,-472Z M512,500 L172,-546 L323,-584Z M512,500 L512,-600 L667,-589Z M512,500 L852,-546 L996,-488Z M512,500 L1159,-390 L1278,-290Z M512,500 L1402,-147 L1484,-15Z M512,500 L1558,160 L1596,311Z"/>
+  </g>
+  <g transform="translate(512 500)">
+    <circle r="318" fill="#2a0f5c" opacity=".25" transform="translate(10 22)"/>
+    <circle r="310" fill="url(#ball)" stroke="#1d1155" stroke-width="30"/>
+    <circle r="196" fill="#fff" stroke="#1d1155" stroke-width="10"/>
+    <ellipse cx="-150" cy="-190" rx="70" ry="38" fill="#fff" opacity=".45" transform="rotate(-35 -150 -190)"/>
+    <!-- side-eye -->
+    <circle cx="-72" cy="-10" r="62" fill="#fff" stroke="#1d1155" stroke-width="18"/>
+    <circle cx="88" cy="-10" r="62" fill="#fff" stroke="#1d1155" stroke-width="18"/>
+    <circle cx="-38" cy="4" r="30" fill="#1d1155"/>
+    <circle cx="122" cy="4" r="30" fill="#1d1155"/>
+    <path d="M-150,-118 L-18,-92" stroke="#1d1155" stroke-width="26" stroke-linecap="round"/>
+    <path d="M30,-128 Q100,-190 160,-118" stroke="#1d1155" stroke-width="26" fill="none" stroke-linecap="round"/>
+    <path d="M-60,112 L82,98" stroke="#1d1155" stroke-width="26" stroke-linecap="round"/>
+  </g>
+</svg>

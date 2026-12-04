@@ -47,3 +47,7 @@ Photos are in `img/ad/`. To preview it right away, add `?ad` to the URL: https:/
 a hidden panel: tap the **HOST** badge in the host panel, pick players, then send a random message (different for each
 player), a specific one, or your own (`{name}` becomes the player's name). Texts go through `games/{code}/texts`, which
 only the recipient and the host can read. Preview one: https://hailymeyer.github.io/Bingo/?text
+
+## Home Screen app
+
+`manifest.webmanifest`, the icons and the iPhone launch screens in `img/app/` make the site open full screen, like an app, when it's added to a Home Screen. The start screen shows a "Make it an app" tip with the steps (hidden once installed or dismissed). `img/app/icon.svg` is the icon's source.

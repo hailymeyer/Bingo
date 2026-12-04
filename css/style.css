@@ -466,3 +466,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* "Make it an app" tip on the start screen */
+.install-tip ol { margin: 8px 0 0; padding-left: 22px; line-height: 1.7; }
+.install-tip .icon-btn { color: var(--muted); background: none; }
+.install-tip .ios-share { width: 18px; height: 18px; vertical-align: -3px; color: #0a84ff; }

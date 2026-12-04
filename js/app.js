@@ -241,6 +241,43 @@ function showHome() {
     lastBox.innerHTML = `<button class="btn ghost wide" id="rejoinBtn">Back to game ${esc(last)}</button>`;
     $('#rejoinBtn').onclick = () => (location.hash = last);
   } else lastBox.classList.add('hidden');
+  renderInstallTip();
+}
+
+// "Add to Home Screen" tip on the start screen (hidden once installed or dismissed).
+let installEvent = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installEvent = e;
+  if (!$('#screen-home').classList.contains('hidden')) renderInstallTip();
+});
+
+function renderInstallTip() {
+  const box = $('#installTip');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone || localStorage.getItem('pb.install.hide')) return box.classList.add('hidden');
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(navigator.userAgent);
+  if (!ios && !android) return box.classList.add('hidden');
+  const share = '<svg class="ios-share" viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let how;
+  if (ios) how = `<ol><li>Tap ${share} <b>Share</b> (bottom of Safari, or ⋯ first)</li><li>Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>, then open it from your Home Screen</li></ol>`;
+  else if (installEvent) how = '<button id="installBtn" class="btn primary wide" type="button">Install the app</button>';
+  else how = '<ol><li>Tap <b>⋮</b> in your browser</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b></li></ol>';
+  box.innerHTML = `<div class="panel-head"><h3>📲 Make it an app</h3><button id="installHide" class="icon-btn" type="button" aria-label="Hide this tip">✕</button></div>
+    <p class="muted small">Add Judgy BINGO to your Home Screen so it opens full screen like a real app. Do this <b>before</b> joining a game: the app starts fresh.</p>${how}`;
+  box.classList.remove('hidden');
+  $('#installHide').onclick = () => {
+    localStorage.setItem('pb.install.hide', '1');
+    box.classList.add('hidden');
+  };
+  const btn = $('#installBtn');
+  if (btn) btn.onclick = async () => {
+    installEvent.prompt();
+    await installEvent.userChoice.catch(() => {});
+    installEvent = null;
+    renderInstallTip();
+  };
 }
 
 function showJoin(code, game) {
