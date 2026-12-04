@@ -487,4 +487,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
   background: url('../img/emmett.jpg') center / cover no-repeat;
   opacity: 0; transition: opacity .5s ease; visibility: hidden;
 }
-body.emmett #emmettOverlay { opacity: .5; visibility: visible; }
+body.emmett #emmettOverlay { opacity: .85; visibility: visible; }
+/* Multiply darkens the whole screen with his photo while text stays readable. */
+#emmettOverlay { mix-blend-mode: multiply; background: linear-gradient(rgba(40,30,40,.25), rgba(40,30,40,.25)), url('../img/emmett.jpg') center / cover no-repeat; }
