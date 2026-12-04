@@ -36,7 +36,7 @@ const LAW_SLIDES = [
   { src: 'img/ad/law/taped-box.jpg', caption: 'Electrical tape “junction boxes”?' },
 ];
 
-// Cheesy law firm logo, with the firm's mascot: Attorney G. Goose.
+// Cheesy law firm logo, with the firm's mascot: Attorney R. Goose.
 const LAW_LOGO = `<svg class="law-logo" viewBox="0 0 360 214" role="img" aria-label="Goose and Meyer, Attorneys at Law">
   <defs>
     <linearGradient id="gm-gold" x1="0" y1="0" x2="0" y2="1">
@@ -173,10 +173,10 @@ function lawBody() {
         <li>⚡ Faulty wiring</li>
       </ul>
       <p class="law-sub">If a so-called “installer” left your roofline looking like this, call Goose &amp; Meyer. <strong>We’ll help you find a remedy.</strong></p>
-      <p class="law-quote">“If your lights won’t stick, give us a ring QUICK!”<br><span>— Attorney G. Goose, Senior Partner</span></p>
+      <p class="law-quote">“If your lights won’t stick, give us a ring QUICK!”<br><span>— Attorney R. Goose, Senior Partner</span></p>
       <span class="law-cta">📞 CALL NOW: (309) 555-0142</span>
       <div class="law-badges"><span>NO WIN<br>NO FEE*</span><span>FREE SOFFIT<br>REVIEW</span><span>SE HABLA<br>SOFFIT</span></div>
-      <p class="law-fine">*Paid attorney advertisement (not really). Goose &amp; Meyer is not a real law firm and this is not legal advice. Attorney G. Goose is a bird. Past results do not guarantee future soffits.</p>
+      <p class="law-fine">*Paid attorney advertisement (not really). Goose &amp; Meyer is not a real law firm and this is not legal advice. Attorney R. Goose is a bird. Past results do not guarantee future soffits.</p>
     </div>`;
 }
 
