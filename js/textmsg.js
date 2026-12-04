@@ -21,7 +21,7 @@ export const MESSAGES = [
   'Can you Venmo me a deposit? Not for your lights. For the deposit I owe the last guy.',
   '{name}, if I ever fall off your roof, tell everyone I was pushed. It’s better for the brand. 🪦',
   // Parole & a colorful record
-  'Hey {name}, I can install lights anywhere in the state. ONLY this state. My parole officer was very clear.',
+  'Hey {name}, I can install lights anywhere in Illinois. ONLY Illinois. My parole officer was very clear.',
   'My parole officer says I need steady employment. Can you hire me to light your house? Asking legally.',
   'Sorry I missed your call, I was checking in with my parole officer. He says hi. He also wants lights.',
   'Lots of misdemeanors, zero felonies. In this business we call that attention to detail. 💡',
