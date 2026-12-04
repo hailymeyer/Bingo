@@ -18,7 +18,6 @@ export const MESSAGES = [
   'Free quote! Also, can I borrow your drill? And your ladder? And your truck? And your fridge?',
   'Reminder: my lights are permanent. My work ethic is seasonal.',
   '{name}, I can make your house visible from space. I just can’t make myself go past the second rung.',
-  'Do you have a teenager who isn’t scared of ladders? Asking for a business.',
   'Just watched my 3rd YouTube video on electrical work. Basically certified. When can I start, {name}?',
   'I’ll do your lights for free if I can crash on your couch until spring.',
   'Every color of the rainbow, controlled from your phone! Speaking of phones, mine’s at 2%. Can I come charge it at your place?',
