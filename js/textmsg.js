@@ -30,12 +30,9 @@ export const MESSAGES = [
   'Bad news, {name}: I can’t bid on lighting up the schools. My parole officer says I can’t get that close. Good news: your house is a very legal distance away. 🏠',
   'Hey {name}, I’m licensed, insured, and bonded! Well… bonded OUT. My lawyer says the licensed and insured parts are “in progress.” 📜',
   // Power couple
-  'We’re a power couple, {name}. She handles the lights. I handle the power… naps.',
-  'Power couple tip: one of us climbs the ladder, the other one films it for content. Guess which one I am.',
   'People call us a power couple. Mostly because I keep borrowing their outlets.',
   'Premier DUO. She’s the premier. I’m the duo.',
   // Work ethic & job hopping
-  'New job update: I install permanent lighting now! Previous job: 3 weeks. Job before that: one lunch break.',
   'My résumé is longer than your roofline, {name}. I’ve had 40 jobs since June.',
   'Permanent lighting: the first permanent thing in my entire career. 🙏',
   'I’ve been at this job 11 days. That’s a personal record. Treat yourself to lights to celebrate.',
