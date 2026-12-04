@@ -511,6 +511,40 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .law-badges span:nth-child(2) { transform: rotate(6deg); }
 .law-fine { margin: 0; font-size: .62rem; line-height: 1.35; color: #8e9ac4; text-align: center; }
 
+/* The Cash-Only Yard Sale Society (ad #3) */
+.ad-group { background: #241a10; color: #f6ecd9; }
+.ad-group::before {
+  opacity: 1;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 9px),
+    radial-gradient(70% 40% at 50% 20%, rgba(200,155,98,.35), transparent 70%);
+}
+.ad-group .ad-top { background: #241a10; box-shadow: 0 -80px 0 #241a10, 0 10px 14px #241a10; }
+.ad-group .ad-label { color: #f6ecd9; background: rgba(0,0,0,.35); border-color: rgba(200,155,98,.6); }
+.ad-group .ad-ring-fg { stroke: #c89b62; }
+.ad-group .ad-close.ready { background: #c89b62; color: #241a10; }
+.group-logo { width: 100%; max-width: 360px; height: auto; display: block; filter: drop-shadow(0 8px 16px rgba(0,0,0,.5)); }
+.grp-kicker { margin: -4px 0 0; text-align: center; color: #e8d6b5; font-size: .95rem; }
+.ad-group .grp-stage { aspect-ratio: 4 / 3; max-height: 36vh; border: 6px solid #f6ecd9; border-bottom-width: 34px; border-radius: 4px; transform: rotate(-1.5deg); box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.ad-group .ad-slide svg { width: 100%; height: 100%; display: block; }
+.ad-group .ad-slide.on svg { animation: kenburns 5.5s ease-out both; }
+.ad-group .ad-slide figcaption {
+  top: auto; bottom: -32px; padding: 4px 6px; background: none; color: #2a2016; text-shadow: none;
+  font-family: 'Marker Felt', 'Comic Sans MS', cursive; font-style: normal; font-weight: 700; font-size: 1.05rem;
+}
+.ad-group .ad-slide { overflow: visible; }
+.ad-group .grp-stage { overflow: visible; }
+.ad-group .ad-dots { bottom: -50px; }
+.ad-group .ad-dots i.on { background: #c89b62; }
+.grp-head { margin: 34px 0 0; text-align: center; font-family: 'Luckiest Guy', system-ui; font-weight: 400; font-size: clamp(1.4rem, 6.5vw, 1.9rem); line-height: 1.15; letter-spacing: .02em; }
+.grp-head span { color: #f2c94c; }
+.grp-sub { margin: 0; text-align: center; color: #e8d6b5; line-height: 1.45; }
+.grp-rules { margin: 0; padding: 12px 14px 12px 34px; width: 100%; background: #c89b62; color: #1c140b; border-radius: 4px; transform: rotate(.8deg);
+  font-family: 'Marker Felt', 'Comic Sans MS', cursive; font-size: 1rem; line-height: 1.5; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.grp-cta { width: 100%; text-align: center; padding: 14px 10px; border-radius: 10px; font-weight: 900; font-size: 1.05rem; letter-spacing: .04em;
+  background: #111; color: #f2c94c; border: 2px dashed #f2c94c; }
+.grp-fine { margin: 0; font-size: .62rem; line-height: 1.35; color: #a8977a; text-align: center; }
+
 @media (min-width: 600px) {
   .modal { align-items: center; }
   .modal .sheet { border-radius: 18px; }

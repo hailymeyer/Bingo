@@ -1,16 +1,21 @@
-// Fake "commercial breaks". Two ads take turns, always in this order:
+// Fake "commercial breaks". Three ads take turns, always in this order:
 //   1. Premier Duo Permanent Lighting
 //   2. Goose & Meyer, a (fake) soffit-injury law firm
+//   3. The Cash-Only Yard Sale Society, a (fake) secret group (js/groupad.js)
 // - An ad shows at a random time, about once an hour (45–75 min apart),
 //   remembered across reloads in localStorage. The law firm ad only ever shows
-//   after the lighting ad has played.
+//   after the lighting ad, and the yard sale group only after the law firm.
 // - Each ad has to be watched for 10 seconds (time only counts while the page
 //   is visible) before it can be closed.
 // - Neither ad is a link: tapping them does nothing.
-// - Add ?ad to the URL to see the lighting ad right away, ?ad2 for the law firm.
+// - Add ?ad to the URL to see the lighting ad right away, ?ad2 for the law firm,
+//   ?ad3 for the yard sale group.
+
+import { groupBody } from './groupad.js';
 
 const KEY = 'pb.ad.next';
-const LAST = 'pb.ad.last'; // which ad played last: 'light' or 'law'
+const LAST = 'pb.ad.last'; // which ad played last: 'light', 'law' or 'group'
+const ORDER = ['light', 'law', 'group'];
 const MIN = 60 * 1000;
 const WATCH_MS = 10 * 1000;
 const SLIDE_MS = 2600;
@@ -97,13 +102,14 @@ function nextTime() {
 function scheduleNext(fromNow) {
   localStorage.setItem(KEY, String(Date.now() + fromNow));
 }
-// Lighting first; the law firm only right after a lighting ad.
+// Always in ORDER: lighting, then the law firm, then the yard sale group, then lighting again.
 function nextKind() {
-  return localStorage.getItem(LAST) === 'light' ? 'law' : 'light';
+  const i = ORDER.indexOf(localStorage.getItem(LAST));
+  return ORDER[(i + 1) % ORDER.length]; // nothing played yet (-1) → lighting
 }
 
 function preload(kind) {
-  if (preloaded.has(kind)) return;
+  if (preloaded.has(kind) || kind === 'group') return; // the group ad's pictures are drawn, not loaded
   preloaded.add(kind);
   const srcs = kind === 'law' ? LAW_SLIDES.map((s) => s.src) : [...LIGHT_SLIDES.map((s) => s.src), 'img/ad/logo.jpg'];
   for (const src of srcs) {
@@ -125,8 +131,8 @@ function canShowNow() {
 export function initAds() {
   if (!nextTime()) scheduleNext(rand(30, 75) * MIN); // first ad: 30–75 min after first visit
   const q = new URLSearchParams(location.search);
-  if (q.has('ad') || q.has('ad2')) {
-    const kind = q.has('ad2') ? 'law' : 'light';
+  if (q.has('ad') || q.has('ad2') || q.has('ad3')) {
+    const kind = q.has('ad3') ? 'group' : q.has('ad2') ? 'law' : 'light';
     preload(kind);
     setTimeout(() => showAd(kind, true), 1500);
   }
@@ -138,7 +144,7 @@ export function initAds() {
 }
 
 const slideMarkup = (slides) => `
-  ${slides.map((s, i) => `<figure class="ad-slide${i === 0 ? ' on' : ''}"><img src="${s.src}" alt=""><figcaption>${s.caption}</figcaption></figure>`).join('')}
+  ${slides.map((s, i) => `<figure class="ad-slide${i === 0 ? ' on' : ''}">${s.svg || `<img src="${s.src}" alt="">`}<figcaption>${s.caption}</figcaption></figure>`).join('')}
   <div class="ad-dots">${slides.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>`;
 
 function lightBody() {
@@ -182,22 +188,28 @@ export function showAd(kind = nextKind(), preview = false) {
   }
   preload(kind);
   const law = kind === 'law';
+  const group = kind === 'group';
+  const LABELS = {
+    light: ['📺 A word from our sponsor', '📺 Sponsored'],
+    law: ['⚖️ A word from our lawyers', '⚖️ Attorney advertising'],
+    group: ['🤫 Sponsored (anonymously)', '🤫 You didn’t see this'],
+  };
 
   const el = document.createElement('div');
-  el.className = `ad-overlay${law ? ' ad-law' : ''}`;
+  el.className = `ad-overlay${law ? ' ad-law' : group ? ' ad-group' : ''}`;
   el.setAttribute('role', 'dialog');
-  el.setAttribute('aria-label', law ? 'Advertisement: Goose and Meyer, Attorneys at Law' : 'Advertisement: Premier Duo Permanent Lighting');
+  el.setAttribute('aria-label', law ? 'Advertisement: Goose and Meyer, Attorneys at Law' : group ? 'Advertisement: The Cash-Only Yard Sale Society' : 'Advertisement: Premier Duo Permanent Lighting');
   const R = 15;
   const C = 2 * Math.PI * R;
   el.innerHTML = `
     <div class="ad-top">
-      <span class="ad-label">${law ? '⚖️ A word from our lawyers' : '📺 A word from our sponsor'}</span>
+      <span class="ad-label">${LABELS[kind][0]}</span>
       <button class="ad-close" disabled aria-label="Close ad in 10 seconds">
         <svg viewBox="0 0 36 36" class="ad-ring"><circle cx="18" cy="18" r="${R}" class="ad-ring-bg"/><circle cx="18" cy="18" r="${R}" class="ad-ring-fg" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="0"/></svg>
         <span class="ad-count">10</span>
       </button>
     </div>
-    ${law ? lawBody() : lightBody()}`;
+    ${law ? lawBody() : group ? groupBody(slideMarkup) : lightBody()}`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('in'));
 
@@ -232,7 +244,7 @@ export function showAd(kind = nextKind(), preview = false) {
       btn.classList.add('ready');
       btn.setAttribute('aria-label', 'Close ad');
       btn.innerHTML = '<span>Back to judging</span> ✕';
-      el.querySelector('.ad-label').textContent = law ? '⚖️ Attorney advertising' : '📺 Sponsored';
+      el.querySelector('.ad-label').textContent = LABELS[kind][1];
     }
   }, 100);
 
