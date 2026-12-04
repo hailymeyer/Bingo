@@ -11,7 +11,7 @@
 // - Add ?ad to the URL to see the lighting ad right away, ?ad2 for the law firm,
 //   ?ad3 for the yard sale group.
 
-import { groupBody } from './groupad.js';
+import { groupBody, GROUP_IMAGES } from './groupad.js';
 
 const KEY = 'pb.ad.next';
 const LAST = 'pb.ad.last'; // which ad played last: 'light', 'law' or 'group'
@@ -109,9 +109,10 @@ function nextKind() {
 }
 
 function preload(kind) {
-  if (preloaded.has(kind) || kind === 'group') return; // the group ad's pictures are drawn, not loaded
+  if (preloaded.has(kind)) return;
   preloaded.add(kind);
-  const srcs = kind === 'law' ? LAW_SLIDES.map((s) => s.src) : [...LIGHT_SLIDES.map((s) => s.src), 'img/ad/logo.jpg'];
+  const srcs =
+    kind === 'group' ? GROUP_IMAGES : kind === 'law' ? LAW_SLIDES.map((s) => s.src) : [...LIGHT_SLIDES.map((s) => s.src), 'img/ad/logo.jpg'];
   for (const src of srcs) {
     const i = new Image();
     i.src = src;
@@ -209,7 +210,7 @@ export function showAd(kind = nextKind(), preview = false) {
         <span class="ad-count">10</span>
       </button>
     </div>
-    ${law ? lawBody() : group ? groupBody(slideMarkup) : lightBody()}`;
+    ${law ? lawBody() : group ? groupBody() : lightBody()}`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('in'));
 
@@ -218,6 +219,7 @@ export function showAd(kind = nextKind(), preview = false) {
   const dots = [...el.querySelectorAll('.ad-dots i')];
   let cur = 0;
   const slideTimer = setInterval(() => {
+    if (!slides.length) return; // the group ad has no slideshow
     slides[cur].classList.remove('on');
     dots[cur].classList.remove('on');
     cur = (cur + 1) % slides.length;
