@@ -20,7 +20,7 @@ export const MESSAGES = [
   '{name}, I can make your house visible from space. I just can’t make myself go past the second rung.',
   'Just watched my 3rd YouTube video on electrical work. Basically certified. When can I start, {name}?',
   'I’ll do your lights for free if I can crash on your couch until spring.',
-  '{name}, your roof is looking dark. So is my future. Let’s fix one of them.',
+  '{name}, your roof is looking dark. So am I. Let’s fix one of them.',
   'Want lights that last forever? So does my tab at your house. I’ll Venmo you later 😇',
   '{name}, it’s me again. Do your lights still work? Great, I’ll take the credit.',
   'I’ll be there at 9. AM or PM is between me and God.',
