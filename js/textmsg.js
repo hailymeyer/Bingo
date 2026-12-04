@@ -34,6 +34,7 @@ export const MESSAGES = [
   'Fun fact: I’m the only lighting installer in Western Illinois who’s been arrested at a Dairy Queen. That’s called brand awareness. 🍦',
   'Big news, {name}: I put in a bid to light up the McDonough County Courthouse. I know that building really well. Mostly from the inside. ⚖️',
   'Bad news, {name}: I can’t bid on lighting up the schools. My parole officer says I can’t get that close. Good news: your house is a very legal distance away. 🏠',
+  'Hey {name}, I’m licensed, insured, and bonded! Well… bonded OUT. My lawyer says the licensed and insured parts are “in progress.” 📜',
   // Power couple
   'We’re a power couple, {name}. She handles the lights. I handle the power… naps.',
   'Power couple tip: one of us climbs the ladder, the other one films it for content. Guess which one I am.',
