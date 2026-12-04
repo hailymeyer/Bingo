@@ -39,10 +39,8 @@ export const MESSAGES = [
   '{name}, I’d give you a reference from my last boss, but I can’t remember which one that was.',
   'I give my two weeks’ notice on my first day. Saves everyone time.',
   'Work-life balance: I work, then I take a life-sized break. Book your install today!',
+  'From the roof to the gutter to the soffit. I’ll probably be selling windows or siding by spring.',
   // Social media "celebrity"
-  'Did you see my last TikTok, {name}? 14 views. Basically viral. Like and subscribe for lighting tips.',
-  'Heads up {name}: I’m filming your install for my followers. All 37 of them are VERY invested.',
-  'I’m kind of a big deal online, {name}. My mom shared my reel TWICE.',
 ];
 
 let showing = false;
