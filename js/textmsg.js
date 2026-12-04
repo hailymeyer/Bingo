@@ -27,7 +27,7 @@ export const MESSAGES = [
   'My parole officer says I need steady employment. Can you hire me to light your house? Asking legally.',
   'Sorry I missed your call, I was checking in with my parole officer. He says hi. He also wants lights.',
   'Lots of misdemeanors, zero felonies. In this business we call that attention to detail. 💡',
-  'My record is like my lights, {name}: long, colorful, and visible from the street.',
+  'My criminal record is like my lights, {name}: long, colorful, and visible from the street.',
   'I’m a professional: a dozen misdemeanors and not ONE felony. Ask about our warranty!',
   '{name}, quick favor. If anyone asks, I was installing lights at your house Tuesday night.',
   'Fun fact: I’m the only lighting installer in Western Illinois who’s been arrested at a Dairy Queen. That’s called brand awareness. 🍦',
