@@ -1355,8 +1355,47 @@ async function setConfirmed(wid, val) {
 // Host's secret "Emmett's phone": send fake texts to chosen players.
 // Opened by tapping the HOST badge in a host panel.
 // ---------------------------------------------------------------------------
+// Which texts the group has seen "tonight" (on the host's phone; resets after 12 hours),
+// so Random works through the whole list before anything repeats.
+const NIGHT_KEY = 'pb.text.night';
+function nightLog() {
+  let log = null;
+  try {
+    log = JSON.parse(localStorage.getItem(NIGHT_KEY) || 'null');
+  } catch (e) {}
+  if (!log || !Array.isArray(log.sent) || Date.now() - log.start > 12 * 3600 * 1000) log = { start: Date.now(), sent: [] };
+  log.sent = log.sent.filter((t) => MESSAGES.includes(t));
+  return log;
+}
+function saveNightLog(log) {
+  localStorage.setItem(NIGHT_KEY, JSON.stringify(log));
+}
+// One unsent text per recipient, no two the same in one send when possible.
+function pickUnsent(count) {
+  const log = nightLog();
+  const shuffle = (a) => a.sort(() => Math.random() - 0.5);
+  let pool = shuffle(MESSAGES.filter((t) => !log.sent.includes(t)));
+  const out = [];
+  while (out.length < count) {
+    if (!pool.length) pool = shuffle(MESSAGES.filter((t) => !out.includes(t)));
+    if (!pool.length) pool = shuffle([...MESSAGES]);
+    out.push(pool.pop());
+  }
+  return out;
+}
+function markSent(templates) {
+  const log = nightLog();
+  for (const t of templates) {
+    if (!MESSAGES.includes(t)) continue;
+    if (!log.sent.includes(t)) log.sent.push(t);
+    if (log.sent.length >= MESSAGES.length) log.sent = []; // everyone has seen everything: start over
+  }
+  saveNightLog(log);
+}
+
 function openEmmettPanel() {
   if (!isHost()) return;
+  const sentTonight = nightLog().sent;
   const players = sortedPlayers();
   const short = (m) => {
     const t = m.replaceAll('{name}', '___');
@@ -1378,9 +1417,10 @@ function openEmmettPanel() {
      </div>
      <h4>Message</h4>
      <div class="choices">
-       <label class="choice"><input type="radio" name="em" value="random" checked> <span>🎲 Random (different for each player)</span></label>
+       <p class="muted small">📊 The group has seen <strong>${sentTonight.length} of ${MESSAGES.length}</strong> texts tonight.${sentTonight.length ? ' <button type="button" class="linkish" data-act="resetnight">Start over</button>' : ''}</p>
+       <label class="choice"><input type="radio" name="em" value="random" checked> <span>🎲 Random (a different unseen text for each player)</span></label>
        <label class="choice"><input type="radio" name="em" value="pick"> <span>Pick one</span></label>
-       <select id="emPick" class="hidden">${MESSAGES.map((m, i) => `<option value="${i}">${esc(short(m))}</option>`).join('')}</select>
+       <select id="emPick" class="hidden">${MESSAGES.map((m, i) => `<option value="${i}">${sentTonight.includes(m) ? '✓ ' : ''}${esc(short(m))}</option>`).join('')}</select>
        <label class="choice"><input type="radio" name="em" value="own"> <span>Write my own</span></label>
        <textarea id="emOwn" class="hidden" maxlength="300" rows="3" placeholder="Type {name} where their name should go"></textarea>
      </div>
@@ -1405,6 +1445,11 @@ function openEmmettPanel() {
   });
   m.querySelector('[data-act="close"]').onclick = () => closeModal();
   m.querySelector('[data-act="cancel"]').onclick = () => closeModal();
+  const reset = m.querySelector('[data-act="resetnight"]');
+  if (reset) reset.onclick = () => {
+    localStorage.removeItem(NIGHT_KEY);
+    openEmmettPanel();
+  };
   m.querySelector('[data-act="send"]').onclick = async () => {
     const to = tos.filter((c) => c.checked).map((c) => c.value);
     if (!to.length) return toast('Pick at least one player.');
@@ -1417,11 +1462,13 @@ function openEmmettPanel() {
     }
     const btn = m.querySelector('[data-act="send"]');
     btn.disabled = true;
+    const texts = mode === 'random' ? pickUnsent(to.length) : to.map(() => text);
     const res = await Promise.allSettled(
-      to.map((uid) =>
-        withTimeout(fs.addDoc(fs.collection(db, 'games', S.code, 'texts'), { to: uid, text, at: fs.serverTimestamp() })),
+      to.map((uid, i) =>
+        withTimeout(fs.addDoc(fs.collection(db, 'games', S.code, 'texts'), { to: uid, text: texts[i], at: fs.serverTimestamp() })),
       ),
     );
+    markSent(texts.filter((_, i) => res[i].status === 'fulfilled'));
     const failed = res.filter((r) => r.status === 'rejected');
     if (failed.length === res.length) {
       btn.disabled = false;
