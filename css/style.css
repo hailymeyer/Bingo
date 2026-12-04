@@ -487,6 +487,22 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
   background: url('../img/emmett.jpg') center / cover no-repeat;
   opacity: 0; transition: opacity .5s ease; visibility: hidden;
 }
-body.emmett #emmettOverlay { opacity: .85; visibility: visible; }
-/* Multiply darkens the whole screen with his photo while text stays readable. */
-#emmettOverlay { mix-blend-mode: multiply; background: linear-gradient(rgba(40,30,40,.25), rgba(40,30,40,.25)), url('../img/emmett.jpg') center / cover no-repeat; }
+body.emmett #emmettOverlay { opacity: .42; visibility: visible; }
+
+/* In Emmett mode the app flips to dark colors so text stays readable under his face. */
+body.emmett {
+  --bg: #120d1c; --panel: #221a33; --ink: #f4f1ff; --muted: #b9b2d6; --line: #3a3152;
+  --brand-soft: #34285a; --good-soft: #123d30; --bad-soft: #4a1a2a;
+  color-scheme: dark;
+}
+body.emmett input, body.emmett select, body.emmett textarea { background: #171126; color: var(--ink); border-color: var(--line); }
+body.emmett input::placeholder, body.emmett textarea::placeholder { color: #8d86ad; }
+body.emmett .btn:not(.primary):not(.danger) { background: #2c2342; color: var(--ink); border-color: var(--line); }
+body.emmett .modal .sheet { background: var(--panel); color: var(--ink); }
+body.emmett .cell { background: #2c2342; color: var(--ink); }
+body.emmett .cell.marked { background: #6d55d8; color: #fff; }
+body.emmett .cell.win.marked { background: #ffd166; color: #3b2600; }
+body.emmett .rcell { background: #2c2342; color: var(--ink); }
+body.emmett .rcell:not(.marked):not(.free) { background: #1b1529; color: #8d86ad; }
+body.emmett .slist li.dupe, body.emmett .mini.won, body.emmett .tag.pending { background: #4a3a12; color: #ffe08a; }
+body.emmett .topbar { background: #2a1c5c; }
