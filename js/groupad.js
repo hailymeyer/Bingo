@@ -3,11 +3,12 @@
 // fake. No real names, no people, no links.
 
 const LISTINGS = [
-  { img: 'img/ad/group/drums.jpg', price: '$15', title: '55-gallon drums (3). Lids not included', where: 'Macomb · 4 mi' },
-  { img: 'img/ad/group/coverall.jpg', price: '$8', title: 'Yellow coverall, one size. Never worn… much', where: 'Bushnell · 12 mi' },
-  { img: 'img/ad/group/gloves.jpg', price: '$4', title: 'Elbow-length rubber gloves. Very washable', where: 'Colchester · 9 mi' },
-  { img: 'img/ad/group/duct-tape.jpg', price: '$2', title: 'Duct tape, 2 rolls. Cash only, no small talk', where: 'Macomb · 2 mi' },
-  { img: 'img/ad/group/shovels.jpg', price: '$10', title: 'Shovels (3) + sprayer. Lightly dirt-y', where: 'Good Hope · 15 mi' },
+  { img: 'img/ad/group/drums.jpg', price: '$15', title: '55-gallon drums (3). Lids not included', where: 'Quincy · 3 mi' },
+  { img: 'img/ad/group/coverall.jpg', price: '$8', title: 'Yellow coverall, one size. Never worn… much', where: 'Payson · 11 mi' },
+  { img: 'img/ad/group/gloves.jpg', price: '$4', title: 'Elbow-length rubber gloves. Very washable', where: 'Mendon · 14 mi' },
+  { img: 'img/ad/group/duct-tape.jpg', price: '$2', title: 'Duct tape, 2 rolls. Cash only, no small talk', where: 'Quincy · 1 mi' },
+  { img: 'img/ad/group/shovels.jpg', price: '$10', title: 'Shovels (3) + sprayer. Lightly dirt-y', where: 'Camp Point · 18 mi' },
+  { img: 'img/ad/group/saw.jpg', price: '$20', title: 'Reciprocating saw + 50 ft cord. Recently cleaned', where: 'Liberty · 16 mi' },
 ];
 
 // Cover photo: a garage sale yard sign on the lawn, drawn here (no photos of anyone).
@@ -43,7 +44,7 @@ export function groupBody() {
         <div class="fbg-row"><span class="fbg-ico">🔒</span><div><b>Private</b><br><span>Only members can see who’s in the group. Nobody can see who’s in the group. Not even us.</span></div></div>
         <div class="fbg-row"><span class="fbg-ico">🕶️</span><div><b>Anonymous</b><br><span>Every member is “Anonymous member.” Hats and sunglasses at all pickups.</span></div></div>
 
-        <div class="fbg-list-head"><h3 class="fbg-h">Suggested near you</h3><span class="fbg-loc">📍 Macomb, IL · 20 mi</span></div>
+        <div class="fbg-list-head"><h3 class="fbg-h">Suggested near you</h3><span class="fbg-loc">📍 Quincy, IL · 20 mi</span></div>
         <div class="fbg-grid">
           ${LISTINGS.map(
             (l) => `<div class="fbg-item"><div class="fbg-img"><img src="${l.img}" alt=""><span class="fbg-badge">CASH</span></div>
