@@ -35,7 +35,7 @@ export const MESSAGES = [
   // Work ethic & job hopping
   'My résumé is longer than your roofline, {name}. I’ve had 40 jobs since June.',
   'Permanent lighting: the first permanent thing in my entire career. 🙏',
-  'I’ve been at this job 11 days. That’s a personal record. Treat yourself to lights to celebrate.',
+  'I’ve been at this job 2 months. That’s a personal record. Treat yourself to lights to celebrate.',
   '{name}, I’d give you a reference from my last boss, but I can’t remember which one that was.',
   'I give my two weeks’ notice on my first day. Saves everyone time.',
   'Work-life balance: I work, then I take a life-sized break. Book your install today!',
