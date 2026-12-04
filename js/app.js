@@ -1553,6 +1553,20 @@ function setupStatic() {
     setMuted(!isMuted());
     paintMute();
   };
+  // Emmett mode: his face over the whole screen at 50% (taps go straight through).
+  const emBtn = $('#emmettBtn');
+  const paintEmmett = () => {
+    const on = localStorage.getItem('pb.emmett') === '1';
+    document.body.classList.toggle('emmett', on);
+    emBtn.setAttribute('aria-pressed', String(on));
+  };
+  paintEmmett();
+  emBtn.onclick = () => {
+    const on = localStorage.getItem('pb.emmett') !== '1';
+    localStorage.setItem('pb.emmett', on ? '1' : '0');
+    paintEmmett();
+    toast(on ? 'Emmett mode on. He’s watching. 👀' : 'Emmett mode off.');
+  };
   const music = $('#musicBtn');
   const paintMusic = () => {
     music.classList.toggle('off', !musicOn());

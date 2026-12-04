@@ -477,3 +477,14 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .music-btn.off { opacity: .55; }
 .music-btn.off::after { content: ''; position: absolute; left: 10px; right: 10px; top: 50%; height: 2.5px; background: #fff; border-radius: 2px; transform: rotate(-45deg); }
 .linkish { background: none; border: 0; padding: 0; color: var(--brand); font: inherit; font-weight: 700; text-decoration: underline; }
+
+/* Emmett mode */
+.topbar .icon-btn { min-width: 36px; }
+.emmett-btn img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; border: 2px solid rgba(255,255,255,.6); opacity: .75; }
+.emmett-btn[aria-pressed="true"] img { border-color: #ffd166; opacity: 1; box-shadow: 0 0 0 2px rgba(255,209,102,.5); }
+#emmettOverlay {
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background: url('../img/emmett.jpg') center / cover no-repeat;
+  opacity: 0; transition: opacity .5s ease; visibility: hidden;
+}
+body.emmett #emmettOverlay { opacity: .5; visibility: visible; }
