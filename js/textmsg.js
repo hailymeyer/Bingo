@@ -52,7 +52,6 @@ export const MESSAGES = [
   'I’m kind of a big deal online, {name}. My mom shared my reel TWICE.',
   'Can’t talk, going live for my fans. It’s me, a ladder, and a lot of hesitation. 🎥',
   'Can you leave me a 5-star review? I’m building my personal brand. Also my ladder skills. Mostly my brand.',
-  'Blue check pending ✔️ Lights pending 💡 Both will happen once someone else does the work.',
 ];
 
 let showing = false;
