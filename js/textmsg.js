@@ -11,9 +11,6 @@ export const MESSAGES = [
   // Ladders, skills, freeloading
   'Hey {name}, are you ready to light up your life? 💡',
   'I have a degree in car sales, which qualifies me to drill jagged holes in your soffit.',
-  '{name}! Quick question: how tall is your house? Asking for my ladder anxiety.',
-  'Good news, {name}: I can install your lights. Bad news: you’ll have to hold the ladder. And climb it.',
-  'I don’t do heights, but I’m GREAT at pointing up at where the lights should go 👆',
   'Hey {name}, I’ll swing by around dinner time to “look at your roofline.” What are we having? My MIL isn’t cooking for us tonight.',
   'Free quote! Also, can I borrow your drill? And your ladder? And your truck? And your fridge?',
   'Reminder: my lights are permanent. My work ethic is seasonal.',
