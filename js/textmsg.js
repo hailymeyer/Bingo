@@ -16,10 +16,7 @@ export const MESSAGES = [
   'Reminder: my lights are permanent. My work ethic is seasonal.',
   '{name}, I can make your house visible from space. I just can’t make myself go past the second rung.',
   'Just watched my 3rd YouTube video on electrical work. Basically certified. When can I start, {name}?',
-  'I’ll do your lights for free if I can crash on your couch until spring.',
   '{name}, your roof is looking dark. So am I. Let’s fix one of them.',
-  'Can you Venmo me a deposit? Not for your lights. For the deposit I owe the last guy.',
-  '{name}, if I ever fall off your roof, tell everyone I was pushed. It’s better for the brand. 🪦',
   // Parole & a colorful record
   'Hey {name}, I can install lights anywhere in Illinois. ONLY Illinois. My parole officer was very clear.',
   'My parole officer says I need steady employment. Can you hire me to light your house? Asking legally.',
