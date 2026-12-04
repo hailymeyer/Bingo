@@ -459,6 +459,58 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 @keyframes ctaGlow { 50% { box-shadow: 0 6px 34px rgba(232,207,150,.65); transform: scale(1.015); } }
 .ad-url { font-size: .8rem; letter-spacing: .08em; color: #9aa3b2; }
 
+/* Goose & Meyer: the cheesy law firm ad */
+.ad-law { background: #0a1a4a; color: #fff; }
+.ad-law::before {
+  opacity: 1;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 30%, rgba(255,211,77,.07) 0 8deg, transparent 8deg 16deg),
+    radial-gradient(70% 45% at 50% 25%, rgba(200,16,46,.45), transparent 70%);
+}
+.ad-top { background: #05080e; box-shadow: 0 -80px 0 #05080e, 0 10px 14px #05080e; }
+.ad-law .ad-top { background: #0a1a4a; box-shadow: 0 -80px 0 #0a1a4a, 0 10px 14px #0a1a4a; }
+.ad-law .ad-label { color: #ffd34d; background: rgba(200,16,46,.35); border-color: rgba(255,211,77,.6); }
+.ad-law .ad-ring-fg { stroke: #ffd34d; }
+.ad-law .ad-close.ready { background: #ffd34d; color: #0a1a4a; }
+.ad-law .ad-body { gap: 12px; }
+.law-alert {
+  width: 100%; text-align: center; font-weight: 900; font-size: .82rem; letter-spacing: .06em; padding: 7px 6px; border-radius: 6px;
+  background: #ffd34d; color: #8f0b20; animation: lawFlash .8s steps(1) infinite;
+}
+@keyframes lawFlash { 50% { background: #c8102e; color: #ffd34d; } }
+.law-logo { width: 100%; max-width: 360px; height: auto; display: block; filter: drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
+.law-logo .gm-name { font-family: Georgia, 'Times New Roman', serif; font-weight: 900; font-size: 48px; text-anchor: middle; fill: url(#gm-gold); stroke: #5a0614; stroke-width: 2.5px; paint-order: stroke; letter-spacing: 1px; }
+.law-logo .gm-name2 { font-size: 38px; }
+.law-logo .gm-small { font-family: Georgia, serif; font-weight: 700; font-size: 11px; letter-spacing: 2px; text-anchor: middle; fill: #ffe680; }
+.law-logo .gm-ribbon { font-family: system-ui, sans-serif; font-weight: 900; font-size: 13.5px; letter-spacing: 1px; text-anchor: middle; fill: #fff; }
+.ad-law .law-stage { aspect-ratio: 4 / 5; max-height: 42vh; max-width: min(100%, 34vh); border: 4px solid #ffd34d; border-radius: 10px; }
+.ad-law .ad-slide figcaption {
+  font-family: system-ui, sans-serif; font-style: normal; font-weight: 900; font-size: 1.15rem; text-transform: uppercase;
+  color: #ffd34d; text-shadow: 0 2px 0 #8f0b20, 0 0 12px rgba(0,0,0,.8); padding: 30px 10px 24px;
+}
+.ad-law .ad-dots i.on { background: #ffd34d; }
+.law-head { margin: 2px 0 0; text-align: center; font-family: Georgia, serif; font-size: clamp(1.25rem, 5.8vw, 1.7rem); line-height: 1.2; }
+.law-head span { display: inline-block; color: #ffd34d; font-weight: 900; font-size: 1.15em; text-shadow: 3px 3px 0 #c8102e; animation: lawPulse 1s ease-in-out infinite; }
+@keyframes lawPulse { 50% { transform: scale(1.07) rotate(-2deg); } }
+.law-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; }
+.law-list li { background: rgba(255,255,255,.08); border-left: 5px solid #c8102e; padding: 8px 12px; font-weight: 800; font-size: 1.05rem; }
+.law-sub { margin: 0; text-align: center; color: #dfe6ff; line-height: 1.45; }
+.law-quote { margin: 0; text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 1.05rem; color: #ffe680; }
+.law-quote span { font-style: normal; font-size: .8rem; color: #b9c3e6; }
+.law-cta {
+  width: 100%; text-align: center; padding: 14px 10px; border-radius: 10px; font-weight: 900; font-size: 1.2rem; letter-spacing: .04em;
+  background: linear-gradient(180deg, #ff2d4b, #b00d25); color: #fff; border: 3px solid #ffd34d;
+  box-shadow: 0 6px 24px rgba(200,16,46,.55); animation: ctaGlow 1.2s ease-in-out infinite;
+}
+.law-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.law-badges span {
+  aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(circle, #ffe680, #e0a100); color: #5a0614; font-weight: 900; font-size: .72rem; line-height: 1.15;
+  border: 3px dashed #8f0b20; transform: rotate(-8deg); max-width: 92px; justify-self: center; width: 100%;
+}
+.law-badges span:nth-child(2) { transform: rotate(6deg); }
+.law-fine { margin: 0; font-size: .62rem; line-height: 1.35; color: #8e9ac4; text-align: center; }
+
 @media (min-width: 600px) {
   .modal { align-items: center; }
   .modal .sheet { border-radius: 18px; }
