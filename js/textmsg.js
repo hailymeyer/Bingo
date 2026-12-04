@@ -14,7 +14,7 @@ export const MESSAGES = [
   '{name}! Quick question: how tall is your house? Asking for my ladder anxiety.',
   'Good news, {name}: I can install your lights. Bad news: you’ll have to hold the ladder. And climb it.',
   'I don’t do heights, but I’m GREAT at pointing up at where the lights should go 👆',
-  'Hey {name}, I’ll swing by around dinner time to “look at your roofline.” What are we having?',
+  'Hey {name}, I’ll swing by around dinner time to “look at your roofline.” What are we having? My MIL isn’t cooking for us tonight.',
   'Free quote! Also, can I borrow your drill? And your ladder? And your truck? And your fridge?',
   'Reminder: my lights are permanent. My work ethic is seasonal.',
   '{name}, I can make your house visible from space. I just can’t make myself go past the second rung.',
