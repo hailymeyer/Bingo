@@ -39,7 +39,6 @@ export const MESSAGES = [
   '{name}, I’d give you a reference from my last boss, but I can’t remember which one that was.',
   'I give my two weeks’ notice on my first day. Saves everyone time.',
   'Work-life balance: I work, then I take a life-sized break. Book your install today!',
-  'Hey {name}, I’d come install today, but I’m in a “creative season” and it’s mostly naps.',
   // Social media "celebrity"
   'Did you see my last TikTok, {name}? 14 views. Basically viral. Like and subscribe for lighting tips.',
   'Heads up {name}: I’m filming your install for my followers. All 37 of them are VERY invested.',
