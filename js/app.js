@@ -1553,20 +1553,25 @@ function setupStatic() {
     setMuted(!isMuted());
     paintMute();
   };
-  // Emmett mode: his face over the whole screen at 50% (taps go straight through).
-  const emBtn = $('#emmettBtn');
+  // Emmett mode: dark colors with his face over the whole screen (taps go straight through).
+  const modeSw = $('#modeSwitch');
   const paintEmmett = () => {
     const on = localStorage.getItem('pb.emmett') === '1';
     document.body.classList.toggle('emmett', on);
-    emBtn.setAttribute('aria-pressed', String(on));
+    modeSw.setAttribute('aria-checked', String(on));
   };
   paintEmmett();
-  emBtn.onclick = () => {
+  modeSw.onclick = () => {
     const on = localStorage.getItem('pb.emmett') !== '1';
     localStorage.setItem('pb.emmett', on ? '1' : '0');
     paintEmmett();
-    toast(on ? 'Emmett mode on. He’s watching. 👀' : 'Emmett mode off.');
+    if (on) toast('Emmett mode on. He’s watching. 👀');
   };
+  // Keep sticky banners just under the header, whatever its height.
+  const header = document.querySelector('.topbar');
+  const setHeaderH = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  setHeaderH();
+  new ResizeObserver(setHeaderH).observe(header);
   const music = $('#musicBtn');
   const paintMusic = () => {
     music.classList.toggle('off', !musicOn());

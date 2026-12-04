@@ -34,9 +34,13 @@
   <header class="topbar">
     <button id="homeBtn" class="brand" aria-label="Judgy BINGO for Shitty People, home"><span class="brand-main">Judgy <b>BINGO</b></span><span class="brand-sub">for Shitty People</span></button>
     <button id="codeChip" class="code-chip" aria-label="Share game link"></button>
-    <button id="emmettBtn" class="icon-btn emmett-btn" aria-label="Emmett mode" aria-pressed="false"><img src="img/emmett-face.jpg" alt=""></button>
     <button id="musicBtn" class="icon-btn music-btn" aria-label="Music on/off">🎵</button>
     <button id="muteBtn" class="icon-btn" aria-label="Sound on/off">🔊</button>
+    <div class="mode-row">
+      <button id="modeSwitch" class="mode-switch" role="switch" aria-checked="false" aria-label="Emmett mode">
+        <span class="ms-knob" aria-hidden="true"></span><span class="ms-opt ms-light">Light mode</span><span class="ms-opt ms-emmett">Emmett mode</span>
+      </button>
+    </div>
   </header>
 
   <main>
