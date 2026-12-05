@@ -1,9 +1,10 @@
 // Game-show logo for the start and join screens (inline SVG so it can use the page font).
-export const LOGO_SVG = `<svg class="logo-svg" viewBox="0 0 360 320" role="img" aria-label="Judgy BINGO for Shitty People">
+export const LOGO_SVG = `<svg class="logo-svg" viewBox="0 -46 360 366" role="img" aria-label="Judgy BINGO for Shitty People">
   <defs>
     <radialGradient id="lg-burst" cx="50%" cy="45%" r="60%">
       <stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ff8a3d"/>
     </radialGradient>
+    <clipPath id="lg-face"><circle cx="180" cy="2" r="40"/></clipPath>
     <clipPath id="lg-clip"><circle cx="180" cy="150" r="160"/></clipPath>
   </defs>
   <g class="burst" clip-path="url(#lg-clip)">
@@ -13,6 +14,13 @@ export const LOGO_SVG = `<svg class="logo-svg" viewBox="0 0 360 320" role="img" 
   <rect x="22" y="46" width="316" height="170" rx="26" fill="#2a0f5c" stroke="#ffd166" stroke-width="7"/>
   <rect x="34" y="58" width="292" height="146" rx="18" fill="none" stroke="#7b5cff" stroke-width="2" stroke-dasharray="2 6"/>
   <circle class="bulb b0" cx="40" cy="46" r="4.6"/><circle class="bulb b1" cx="62" cy="46" r="4.6"/><circle class="bulb b0" cx="84" cy="46" r="4.6"/><circle class="bulb b1" cx="106" cy="46" r="4.6"/><circle class="bulb b0" cx="128" cy="46" r="4.6"/><circle class="bulb b1" cx="150" cy="46" r="4.6"/><circle class="bulb b0" cx="172" cy="46" r="4.6"/><circle class="bulb b1" cx="194" cy="46" r="4.6"/><circle class="bulb b0" cx="216" cy="46" r="4.6"/><circle class="bulb b1" cx="238" cy="46" r="4.6"/><circle class="bulb b0" cx="260" cy="46" r="4.6"/><circle class="bulb b1" cx="282" cy="46" r="4.6"/><circle class="bulb b0" cx="304" cy="46" r="4.6"/><circle class="bulb b1" cx="338" cy="68" r="4.6"/><circle class="bulb b0" cx="338" cy="90" r="4.6"/><circle class="bulb b1" cx="338" cy="112" r="4.6"/><circle class="bulb b0" cx="338" cy="134" r="4.6"/><circle class="bulb b1" cx="338" cy="156" r="4.6"/><circle class="bulb b0" cx="338" cy="178" r="4.6"/><circle class="bulb b1" cx="338" cy="200" r="4.6"/><circle class="bulb b0" cx="320" cy="216" r="4.6"/><circle class="bulb b1" cx="298" cy="216" r="4.6"/><circle class="bulb b0" cx="276" cy="216" r="4.6"/><circle class="bulb b1" cx="254" cy="216" r="4.6"/><circle class="bulb b0" cx="232" cy="216" r="4.6"/><circle class="bulb b1" cx="210" cy="216" r="4.6"/><circle class="bulb b0" cx="188" cy="216" r="4.6"/><circle class="bulb b1" cx="166" cy="216" r="4.6"/><circle class="bulb b0" cx="144" cy="216" r="4.6"/><circle class="bulb b1" cx="122" cy="216" r="4.6"/><circle class="bulb b0" cx="100" cy="216" r="4.6"/><circle class="bulb b1" cx="78" cy="216" r="4.6"/><circle class="bulb b0" cx="56" cy="216" r="4.6"/><circle class="bulb b1" cx="22" cy="194" r="4.6"/><circle class="bulb b0" cx="22" cy="172" r="4.6"/><circle class="bulb b1" cx="22" cy="150" r="4.6"/><circle class="bulb b0" cx="22" cy="128" r="4.6"/><circle class="bulb b1" cx="22" cy="106" r="4.6"/><circle class="bulb b0" cx="22" cy="84" r="4.6"/><circle class="bulb b1" cx="22" cy="62" r="4.6"/>
+  <g class="face">
+    <circle cx="182" cy="6" r="51" fill="#2a0f5c" opacity=".3"/>
+    <circle cx="180" cy="2" r="50" fill="#9b5de5" stroke="#1d1155" stroke-width="4"/>
+    <image href="img/face.jpg" x="140" y="-38" width="80" height="80" clip-path="url(#lg-face)" preserveAspectRatio="xMidYMid slice"/>
+    <circle cx="180" cy="2" r="40" fill="none" stroke="#fff" stroke-width="4"/>
+    <ellipse cx="152" cy="-32" rx="10" ry="5" fill="#fff" opacity=".5" transform="rotate(-40 152 -32)"/>
+  </g>
   <g class="judgy" transform="rotate(-5 180 112)">
     <text x="180" y="134" class="judgy-shadow">JUDGY</text>
     <text x="180" y="128" class="judgy-text">JUDGY</text>
