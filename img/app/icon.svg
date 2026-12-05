@@ -4,26 +4,82 @@
     <radialGradient id="bg" cx="50%" cy="46%" r="70%">
       <stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#ffa63d"/><stop offset="1" stop-color="#ff6a3d"/>
     </radialGradient>
+    <radialGradient id="skin" cx="48%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#ffd2b8"/><stop offset=".7" stop-color="#f5ad8c"/><stop offset="1" stop-color="#e48f70"/>
+    </radialGradient>
+    <linearGradient id="beard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf7a3e"/><stop offset="1" stop-color="#b9875a"/>
+    </linearGradient>
     <radialGradient id="ball" cx="38%" cy="32%" r="75%">
       <stop offset="0" stop-color="#b98cff"/><stop offset="1" stop-color="#6a2fd6"/>
     </radialGradient>
+    <pattern id="check" width="44" height="44" patternUnits="userSpaceOnUse">
+      <rect width="44" height="44" fill="#dce8f8"/>
+      <path d="M0,0.5 H44 M0.5,0 V44" stroke="#5c78b8" stroke-width="3" opacity=".55"/>
+      <path d="M0,22 H44 M22,0 V44" stroke="#9fb4dc" stroke-width="2" opacity=".6"/>
+    </pattern>
   </defs>
   <rect width="1024" height="1024" fill="url(#bg)"/>
   <g fill="#fff3b0" opacity=".5">
     <path d="M512,500 L1612,500 L1601,655Z M512,500 L1558,840 L1500,984Z M512,500 L1402,1147 L1302,1266Z M512,500 L1159,1390 L1027,1472Z M512,500 L852,1546 L701,1584Z M512,500 L512,1600 L357,1589Z M512,500 L172,1546 L28,1488Z M512,500 L-135,1390 L-254,1290Z M512,500 L-378,1147 L-460,1015Z M512,500 L-534,840 L-572,689Z M512,500 L-588,500 L-577,345Z M512,500 L-534,160 L-476,16Z M512,500 L-378,-147 L-278,-266Z M512,500 L-135,-390 L-3,-472Z M512,500 L172,-546 L323,-584Z M512,500 L512,-600 L667,-589Z M512,500 L852,-546 L996,-488Z M512,500 L1159,-390 L1278,-290Z M512,500 L1402,-147 L1484,-15Z M512,500 L1558,160 L1596,311Z"/>
   </g>
-  <g transform="translate(512 500)">
-    <circle r="318" fill="#2a0f5c" opacity=".25" transform="translate(10 22)"/>
-    <circle r="310" fill="url(#ball)" stroke="#1d1155" stroke-width="30"/>
-    <circle r="196" fill="#fff" stroke="#1d1155" stroke-width="10"/>
-    <ellipse cx="-150" cy="-190" rx="70" ry="38" fill="#fff" opacity=".45" transform="rotate(-35 -150 -190)"/>
-    <!-- side-eye -->
-    <circle cx="-72" cy="-10" r="62" fill="#fff" stroke="#1d1155" stroke-width="18"/>
-    <circle cx="88" cy="-10" r="62" fill="#fff" stroke="#1d1155" stroke-width="18"/>
-    <circle cx="-38" cy="4" r="30" fill="#1d1155"/>
-    <circle cx="122" cy="4" r="30" fill="#1d1155"/>
-    <path d="M-150,-118 L-18,-92" stroke="#1d1155" stroke-width="26" stroke-linecap="round"/>
-    <path d="M30,-128 Q100,-190 160,-118" stroke="#1d1155" stroke-width="26" fill="none" stroke-linecap="round"/>
-    <path d="M-60,112 L82,98" stroke="#1d1155" stroke-width="26" stroke-linecap="round"/>
+
+  <g stroke="#2b1a12" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shirt -->
+    <path d="M120,1040 C140,920 250,860 380,840 L512,900 L644,840 C774,860 884,920 904,1040Z" fill="url(#check)"/>
+    <!-- neck -->
+    <path d="M400,780 L400,880 L512,950 L624,880 L624,780Z" fill="#e8977a"/>
+    <!-- collar -->
+    <path d="M380,840 L512,950 L452,1000 L360,880Z" fill="#eef4fc"/>
+    <path d="M644,840 L512,950 L572,1000 L664,880Z" fill="#eef4fc"/>
+
+    <!-- ears -->
+    <ellipse cx="236" cy="520" rx="52" ry="78" fill="#f0a283"/>
+    <ellipse cx="788" cy="520" rx="52" ry="78" fill="#f0a283"/>
+    <!-- head -->
+    <path d="M512,150 C700,150 790,280 790,470 C790,640 720,760 512,800 C304,760 234,640 234,470 C234,280 324,150 512,150Z" fill="url(#skin)"/>
+    <!-- hair: short ginger, spiky, receding at the temples -->
+    <path d="M246,470 C226,300 300,150 512,124 C724,150 798,300 778,470 C770,420 760,380 738,340 C724,300 700,262 660,258 C640,236 600,226 560,236 C530,220 494,220 464,236 C424,226 384,236 364,258 C324,262 300,300 286,340 C264,380 254,420 246,470Z" fill="#c9753f"/>
+    <!-- sideburns -->
+    <path d="M250,450 C248,520 254,570 270,610 L300,600 C288,560 284,510 286,450Z" fill="#c26d38" stroke="none"/>
+    <path d="M774,450 C776,520 770,570 754,610 L724,600 C736,560 740,510 738,450Z" fill="#c26d38" stroke="none"/>
+    <!-- beard -->
+    <path d="M262,560 C270,700 360,850 512,860 C664,850 754,700 762,560 C742,610 712,640 676,650 C640,620 590,600 512,604 C434,600 384,620 348,650 C312,640 282,610 262,560Z" fill="url(#beard)"/>
+  </g>
+  <!-- hair texture -->
+  <g stroke="#a85a2c" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7">
+    <path d="M360,200 q20,30 10,60 M440,170 q14,30 4,58 M520,160 q10,30 0,60 M600,170 q4,30 -8,56 M676,206 q-4,30 -16,54"/>
+  </g>
+  <!-- cheeks -->
+  <ellipse cx="350" cy="560" rx="58" ry="34" fill="#ff7d6b" opacity=".35"/>
+  <ellipse cx="674" cy="560" rx="58" ry="34" fill="#ff7d6b" opacity=".35"/>
+
+  <g stroke="#2b1a12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- eyebrows: one raised, judgy -->
+    <path d="M330,390 Q390,350 450,382" stroke="#a85a2c" stroke-width="26" fill="none"/>
+    <path d="M574,370 Q640,310 700,362" stroke="#a85a2c" stroke-width="26" fill="none"/>
+    <!-- eyes: smiling squint, blue -->
+    <path d="M338,470 Q392,420 448,466 Q392,488 338,470Z" fill="#fff" stroke-width="10"/>
+    <circle cx="410" cy="460" r="18" fill="#5f8fb8" stroke="none"/>
+    <circle cx="414" cy="458" r="8" fill="#1d1d2b" stroke="none"/>
+    <path d="M576,466 Q632,420 686,470 Q632,488 576,466Z" fill="#fff" stroke-width="10"/>
+    <circle cx="648" cy="460" r="18" fill="#5f8fb8" stroke="none"/>
+    <circle cx="652" cy="458" r="8" fill="#1d1d2b" stroke="none"/>
+    <path d="M330,490 q20,14 40,12 M694,490 q-20,14 -40,12" stroke-width="6" fill="none" opacity=".5"/>
+    <!-- nose -->
+    <path d="M492,476 C486,520 452,548 456,580 C462,612 562,612 568,580 C572,548 538,520 532,476" fill="#ef9c80" stroke-width="10"/>
+    <ellipse cx="496" cy="572" rx="10" ry="6" fill="#c9705a" stroke="none"/><ellipse cx="528" cy="572" rx="10" ry="6" fill="#c9705a" stroke="none"/>
+    <!-- mustache -->
+    <path d="M512,612 C470,596 400,602 360,650 C420,640 460,648 512,640 C564,648 604,640 664,650 C624,602 554,596 512,612Z" fill="#c26d38" stroke-width="10"/>
+    <!-- big grin -->
+    <path d="M392,660 Q512,690 632,660 Q610,760 512,764 Q414,760 392,660Z" fill="#7a1f1f" stroke-width="12"/>
+    <path d="M400,664 Q512,692 624,664 L614,700 Q512,720 410,700Z" fill="#fff" stroke="none"/>
+  </g>
+
+  <!-- little bingo ball badge -->
+  <g transform="translate(850 170) rotate(12)">
+    <circle r="112" fill="url(#ball)" stroke="#1d1155" stroke-width="16"/>
+    <circle r="66" fill="#fff" stroke="#1d1155" stroke-width="8"/>
+    <text y="30" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="88" fill="#1d1155">B</text>
   </g>
 </svg>
